@@ -1,6 +1,8 @@
 # DATASCI 347 Final Project
 Yuhan Wu, Sam Wang, Renee Ngai, Alaina Cai
 
+## How to Use the Code: 
+
 ## Title: A Neural Network Model Comparison: Choroidal Neovascularization (CNV) and Age-related Macular Degeneration (AMD) Detection via CNN and GNN 
 
 ## Abstract: In several sentences, summarize your project (e.g., think of a Tweet).
