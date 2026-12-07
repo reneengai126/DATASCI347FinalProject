@@ -101,6 +101,8 @@ Graph granularity, region geometry, information compression, and class imbalance
 
 ## Conclusion: In several sentences, summarize what you have done in this project.
 
+Throughout this project, we have tested and compared the results of GNN vs. CNN training for DME, Drusen, Normal, and CNV Classification under various parameters. We have established that CNN has a slightly  higher test accuracy for three classes DME, CNV, and normal while Drusen has a higher accuracy for the GNN. Overall, the CNN showed some overfitting as the training set accuracy was a little higher than the test set accuracy, so it shows that the model is less generalizable to outside data. GNN reported a 74.3% test accuracy (743/1000), up from 47.8% for the plain GNN. DME recall increased from 4.0% to 85.2%. Drusen increased from 0% to 44.0%, but remains the lowest among the four classes, often mistaken for CNV or Normal.
+
 Limitations: 
 
 Information compression: average pooling reduces the spatial detail available to the baseline GCN.
