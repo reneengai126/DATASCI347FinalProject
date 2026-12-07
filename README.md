@@ -87,6 +87,8 @@ Bias Variance tradeoff: CNN have higher bias and lower variance, while GNN is mo
 
 ## Supplementary results: Describe the parameter choices you have made while running the experiments. Justify those choices.
 
+Changing the alpha values from 0 to 0.25, 0.5, 0.75, and 1.0 made me experiment with how alpha values change the weights within the CNN and impact the validation accuracy, but I found that  the validation accuracy is similar across different alpha values with the optimal validation accuracy at a weighted CNN alpha value of 0.75. Another parameter choice that I have made under this experiment is to have 25 epochs, because I found out that during  model training tool few number of epochs (at 10) results in early stopping and a lower accuracy and higher loss. However, an epoch of 25 is the optimal point where the model is not running for too long but still achieves a good accuracy and Macro F1 score. 
+
 ## Discussion: Discuss the results obtained above. If your results are very good, compare them with existing approaches you can find online. If your results are not as good as you had hoped for, make a good-faith diagnosis about what the problem is.
 
 Research question: Does explicitly modeling spatial relationships between image regions improve retinal disease classification compared with conventional CNNs?
