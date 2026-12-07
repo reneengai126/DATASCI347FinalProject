@@ -60,8 +60,6 @@ Average-pooled each patch to 8x8 array, flattened into 64 features.
 Included the two normalized spatial coordinates of each patch centroid, allowing the model to retain information about where a region occurs within the image.
 Connected horizontally and vertically adjacent regions, producing an undirected graph with 112 edges. 
 
-
-
 ## Results: Describe the results from your experiments.
 
 ## Main results: Describe the main experimental results you have; this is where you highlight the most interesting findings.
@@ -77,8 +75,14 @@ Diagnostics evaluate representation properties, not classification performance.
 
 Plain GNN: 
 
-Bottom line result: 47.8% test accuracy; unweighted GCN exhibits poor minority-class recall, particularly for Drusen and DME.
+74.3% test accuracy (743/1000), up from 47.8% for the plain GNN. DME recall increased from 4.0% to 85.2%. Drusen increased from 0% to 44.0%, but remains the lowest among the four classes, often mistaken for CNV or Normal.
 
+Bottom line result: 47.8% test accuracy; unweighted GCN exhibits poor minority-class recall, particularly for Drusen and DME.
+Mean test AUC 0.93. Drusen exhibits the weakest discrimination (AUC = 0.894, AP = 0.718), and the lowest class specific recall (44.0%).
+
+
+Result Comparison: CNN have a higher test accuracy for CNV, Drusen, and Normal compared with GNN, with GNN having a higher accuracy for DME
+Bias Variance tradeoff: CNN have higher bias and lower variance, while GNN is more flexible have higher variance and lower bias  
 
 
 ## Supplementary results: Describe the parameter choices you have made while running the experiments. Justify those choices.
@@ -111,10 +115,15 @@ Look into alternative loss functions and class-balanced sampling.
 ## References: Put any links, papers, blog posts, or GitHub repositories that you have borrowed from/found useful here.
 
 Wong, W. L., Su, X., Li, X., Cheung, C. M. G., Klein, R., Cheng, C.-Y., & Wong, T. Y. (2014). Global prevalence of age-related macular degeneration and disease burden projection for 2020 and 2040: a systematic review and meta-analysis. The Lancet Global Health, 2(2), e106–e116. https://doi.org/10.1016/S2214-109X(13)70145-1 
-Roy, A. G., Conjeti, S., Karri, S. P. K., Sheet, D., Katouzian, A., Wachinger, C., & Navab, N. (2017). ReLayNet: retinal layer and fluid segmentation of macular optical coherence tomography using fully convolutional networks. Biomedical optics express, 8(8), 3627–3642. https://doi.org/10.1364/BOE.8.003627 
+
+Roy, A. G., Conjeti, S., Karri, S. P. K., Sheet, D., Katouzian, A., Wachinger, C., & Navab, N. (2017). ReLayNet: retinal layer and fluid segmentation of macular optical coherence tomography using fully convolutional networks. Biomedical optics express, 8(8), 3627–3642. https://doi.org/10.1364/BOE.8.003627
+
 Daniel S. Kermany, Michael Goldbaum, Wenjia Cai, Carolina C.S. Valentim, Huiying Liang, Sally L. Baxter, Alex McKeown, Ge Yang, Xiaokang Wu, Fangbing Yan, Justin Dong, Made K. Prasadha, Jacqueline Pei, Magdalene Y.L. Ting, Jie Zhu, Christina Li, Sierra Hewett, Jason Dong, Ian Ziyar, Alexander Shi, Runze Zhang, Lianghong Zheng, Rui Hou, William Shi, Xin Fu, Yaou Duan, Viet A.N. Huu, Cindy Wen, Edward D. Zhang, Charlotte L. Zhang, Oulan Li, Xiaobo Wang, Michael A. Singer, Xiaodong Sun, Jie Xu, Ali Tafreshi, M. Anthony Lewis, Huimin Xia, Kang Zhang. (2018). Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning. Cell, Volume 172, Issue 5, 2018, Pages 1122-1131.e9, ISSN 0092-8674. https://doi.org/10.1016/j.cell.2018.02.010.
+
 C. Ellis Wisely, Alexander Richardson, Ricardo Henao, Cason B. Robbins, Justin P. Ma, Dong Wang, Kim G. Johnson, Andy J. Liu, Dilraj S. Grewal, Sharon Fekrat (2024).. A Convolutional Neural Network Using Multimodal Retinal Imaging for Differentiation of Mild Cognitive Impairment from Normal Cognition. Ophthalmology Science, Volume 4, Issue 1, 2024, 100355, ISSN 2666-9145, https://doi.org/10.1016/j.xops.2023.100355.
+
 Luo, W., Li, Y., Urtasun, R., & Zemel, R. (2017). Understanding the effective receptive field in deep convolutional neural networks (arXiv:1701.04128). arXiv. https://doi.org/10.48550/arXiv.1701.04128
+
 Qian, J., Tao, L., Gong, C., Xu, J., & Luo, Y. (2025). Classifying retinal diseases via pyramid vision graph convolutional network for optical coherence tomography images. Biomedical optics express, 16(6), 2312–2326. https://doi.org/10.1364/BOE.558731
 
 
