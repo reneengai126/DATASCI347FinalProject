@@ -5,18 +5,19 @@ Yuhan Wu, Sam Wang, Renee Ngai, Alaina Cai
 
 ## Abstract: In several sentences, summarize your project (e.g., think of a Tweet).
 
-AMD is a retinal disease and is the leading cause of blindness in the world. Globally, there is estimated about 196 million people with Age-related macular degeneration and the number is projected to reach 288 million by 2040. Early diagnosis can significantly help reduce risk of significant vision loss, but AMD can be tricky to diagnose early because it develops quietly before vision changes happen at a later state. For early detection, there are three main key signs of AMD, choroidal neovascularization (CNV), Drusen, and DME. 
+AMD is a retinal disease and is the leading cause of blindness in the world. Globally, there is estimated about 196 million people with Age-related macular degeneration and the number is projected to reach 288 million by 2040. Early diagnosis can significantly help reduce risk of significant vision loss, but AMD can be tricky to diagnose early because it develops quietly before vision changes happen at a later state. For early detection, there are three main key signs of AMD, choroidal neovascularization (CNV), Drusen, and DME. Throughout this research work we test the applications of CNN and GNN for classification of Drusen, DME, and CNV from the OCT- MNIST images dataset. The results overall show that CNN has a slightly higher test accuracy across the four classes compared to a GNN. Furture directions include Evaluate finer grained graphs that retain all original pixel intensities and testing anisotropic message passing, superpixels.
+
 
 ## Documentation:
 
 ## Introduction: 
 What is the problem? For example, what are you trying to solve? Describe the motivation.
 
-Age-related macular degeneration (AMD) is a   Globally, there is estimated about 196 million people with Age-related macular degeneration and the number is projected to reach 288 million by 2040. Early diagnosis can significantly help reduce risk of significant vision loss, but AMD can be tricky to diagnose early because it develops quietly before vision changes happen at a later state. For early detection, there are three main key signs of AMD, choroidal neovascularization (CNV), Drusen, and DME.  DME   Choroidal Neovascularization (CNV),  sight threatening condition where abnormal blood vessels grow under the retina. Drusen, another hallmark feature of AMD are tiny yellow deposit of fats and proteins that build up in a retina. 
+Age-related macular degeneration (AMD) is a   Globally, there is estimated about 196 million people with Age-related macular degeneration and the number is projected to reach 288 million by 2040. Early diagnosis can significantly help reduce risk of significant vision loss, but AMD can be tricky to diagnose early because it develops quietly before vision changes happen at a later state. For early detection, there are three main key signs of AMD, choroidal neovascularization (CNV), Drusen, and DME.  DME   Choroidal Neovascularization (CNV),  sight threatening condition where abnormal blood vessels grow under the retina. Drusen, another hallmark feature of AMD are tiny yellow deposit of fats and proteins that build up in a retina. Although there are many hallmarks of AMD, in the early stages AMD is hard to diagnose through OCT images because small differences can show up that is not obvious but might be detected through machine learning models. 
 
 Why is this problem interesting? Is this problem helping us solve a bigger task in some way? Where would we find use cases for this problem?
 
-
+The problem is interesting because due to increased population aging and the shortage of healthcare workers worldwide, machine learning frameworks can be used to solve the bigger tasks of accelerating early AMD detection in rural areas where there might be a shortage of healthcare access and resources. If there is a reliable GNN or CNN detection framework that can classify AMD accurately, then there can be use cases for this problem where in areas with physician or imaging specialist shortage, neural networks can be applied to help classify and quickly identify the three main hallmarks: CNV, DME, and Drusen of AMD in retinal OCT images for early detection. This ML model and problem has a global prevalence in rural healthcare access because in certain underdeveloped countries there might be shortage to eye clinics or healthcare workers, and ML Models can assist physicians in classifying and quickly identifying early hallmarks of AMD before symptoms develop.
 
 What is the approach you propose to tackle the problem? What approaches make sense for this problem? Would they work well or not? Feel free to speculate here based on what we taught in class.
 Why is the approach a good approach compared with other competing methods? For example, did you find any reference for solving this problem previously? If there are, how does your approach differ from theirs?
@@ -27,13 +28,95 @@ Describe the dataset, including its basic statistics.
 Describe the experimental setup, including what models you are going to run, what parameters you plan to use, and what computing environment you will execute on.
 Describe the problem setup (e.g., for neural networks, describe the network that you are going to use in the experiments).
 
+
+Dataset: OCT-MNIST Dataset
+
+Images
+- Format: grayscale, 128×128 (16,384 pixels per scan)
+- Pixels: 0 to 255, scaled to 0 to 1 for modeling
+- Test set: separate patients; val is split from the training pool
+
+    Dataset Training
+    Official Split: 97,477 train / 10,832 val / 1,000 test
+Train Set: Imbalanced (47% normal, 8% drusen)
+Test Set: Balanced at 250 samples per class
+
+
+CNN 
+Environment: Trained with Google Colab T4 GPU
+Learned convolutional filters for spatial feature extraction: learning rate, batch size, and dropout
+Hyperparameter and class-weighting experiments
+Implemented in PyTorch.
+
+GNN
+ Region-based graph representation
+Graph convolution with neighborhood aggregation
+ 64-node graph with spatial adjacency
+ Implement GCN architecture using PyTorch Geometric
+
+ Partitioned each 128x128 image into non-overlapping regions, with each region as a node.
+In our baseline construction, used 16-by-16 patches, yielding 64 nodes per image.
+Average-pooled each patch to 8x8 array, flattened into 64 features.
+Included the two normalized spatial coordinates of each patch centroid, allowing the model to retain information about where a region occurs within the image.
+Connected horizontally and vertically adjacent regions, producing an undirected graph with 112 edges. 
+
+
+
 ## Results: Describe the results from your experiments.
 
 ## Main results: Describe the main experimental results you have; this is where you highlight the most interesting findings.
+
+GNN Diagnostics: 
+
+Reconstruction error: mean absolute pixel difference between original image and reconstructed pooled representation
+Edge intensity contrast: mean absolute difference in regional mean intensities across connected nodes
+Smaller patches retain local image detail, thus preserving finer retinal structures. 
+Spatial edges exhibit 54.9% lower intensity contrast than degree-preserving random edges. 
+Horizontal patches reduce reconstruction error by 23.1% relative to square patches at the same node count; consistent with predominantly horizontal organization of retinal tissue
+Diagnostics evaluate representation properties, not classification performance.
+
+Plain GNN: 
+
+Bottom line result: 47.8% test accuracy; unweighted GCN exhibits poor minority-class recall, particularly for Drusen and DME.
+
+
 
 ## Supplementary results: Describe the parameter choices you have made while running the experiments. Justify those choices.
 
 ## Discussion: Discuss the results obtained above. If your results are very good, compare them with existing approaches you can find online. If your results are not as good as you had hoped for, make a good-faith diagnosis about what the problem is.
 
+Research question: Does explicitly modeling spatial relationships between image regions improve retinal disease classification compared with conventional CNNs?
+
+Class weighting and architectural modifications improve GCN test accuracy from 47.8% to 74.3%, primarily through improved recognition of underrepresented classes.
+Average pooling reduces the effective pixel resolution of the baseline graph from 128 × 128 to 64 × 64, potentially obscuring subtle retinal abnormalities.
+Spatial edges capture greater local intensity similarity than randomized edges, but this does not necessarily translate into superior classification performance.
+Graph granularity, region geometry, information compression, and class imbalance are important considerations in graph-based retinal image classification.
+
+
 ## Conclusion: In several sentences, summarize what you have done in this project.
+
+Limitations: 
+
+Information compression: average pooling reduces the spatial detail available to the baseline GCN.
+Fixed-graph topology: uniform grids do not explicitly represent retinal anatomy.
+Class imbalance: minority class recognition remains a challenge.
+
+Future Directions: 
+
+Evaluate finer grained graphs that retain all original pixel intensities
+Test anisotropic message passing, superpixels.
+Look into alternative loss functions and class-balanced sampling.
+
+
 ## References: Put any links, papers, blog posts, or GitHub repositories that you have borrowed from/found useful here.
+
+Wong, W. L., Su, X., Li, X., Cheung, C. M. G., Klein, R., Cheng, C.-Y., & Wong, T. Y. (2014). Global prevalence of age-related macular degeneration and disease burden projection for 2020 and 2040: a systematic review and meta-analysis. The Lancet Global Health, 2(2), e106–e116. https://doi.org/10.1016/S2214-109X(13)70145-1 
+Roy, A. G., Conjeti, S., Karri, S. P. K., Sheet, D., Katouzian, A., Wachinger, C., & Navab, N. (2017). ReLayNet: retinal layer and fluid segmentation of macular optical coherence tomography using fully convolutional networks. Biomedical optics express, 8(8), 3627–3642. https://doi.org/10.1364/BOE.8.003627 
+Daniel S. Kermany, Michael Goldbaum, Wenjia Cai, Carolina C.S. Valentim, Huiying Liang, Sally L. Baxter, Alex McKeown, Ge Yang, Xiaokang Wu, Fangbing Yan, Justin Dong, Made K. Prasadha, Jacqueline Pei, Magdalene Y.L. Ting, Jie Zhu, Christina Li, Sierra Hewett, Jason Dong, Ian Ziyar, Alexander Shi, Runze Zhang, Lianghong Zheng, Rui Hou, William Shi, Xin Fu, Yaou Duan, Viet A.N. Huu, Cindy Wen, Edward D. Zhang, Charlotte L. Zhang, Oulan Li, Xiaobo Wang, Michael A. Singer, Xiaodong Sun, Jie Xu, Ali Tafreshi, M. Anthony Lewis, Huimin Xia, Kang Zhang. (2018). Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning. Cell, Volume 172, Issue 5, 2018, Pages 1122-1131.e9, ISSN 0092-8674. https://doi.org/10.1016/j.cell.2018.02.010.
+C. Ellis Wisely, Alexander Richardson, Ricardo Henao, Cason B. Robbins, Justin P. Ma, Dong Wang, Kim G. Johnson, Andy J. Liu, Dilraj S. Grewal, Sharon Fekrat (2024).. A Convolutional Neural Network Using Multimodal Retinal Imaging for Differentiation of Mild Cognitive Impairment from Normal Cognition. Ophthalmology Science, Volume 4, Issue 1, 2024, 100355, ISSN 2666-9145, https://doi.org/10.1016/j.xops.2023.100355.
+Luo, W., Li, Y., Urtasun, R., & Zemel, R. (2017). Understanding the effective receptive field in deep convolutional neural networks (arXiv:1701.04128). arXiv. https://doi.org/10.48550/arXiv.1701.04128
+Qian, J., Tao, L., Gong, C., Xu, J., & Luo, Y. (2025). Classifying retinal diseases via pyramid vision graph convolutional network for optical coherence tomography images. Biomedical optics express, 16(6), 2312–2326. https://doi.org/10.1364/BOE.558731
+
+
+
+
