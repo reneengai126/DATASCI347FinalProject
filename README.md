@@ -15,6 +15,7 @@ To implement the GNN:
 
 AMD is a retinal disease and is the leading cause of blindness in the world. Globally, there is estimated about 196 million people with Age-related macular degeneration and the number is projected to reach 288 million by 2040. Early diagnosis can significantly help reduce risk of significant vision loss, but AMD can be tricky to diagnose early because it develops quietly before vision changes happen at a later state. For early detection, there are three main key signs of AMD, choroidal neovascularization (CNV), Drusen, and DME. Throughout this research work we test the applications of CNN and GNN for classification of Drusen, DME, and CNV from the OCT- MNIST images dataset. The results overall show that CNN has a slightly higher test accuracy across the four classes compared to a GNN. Furture directions include Evaluate finer grained graphs that retain all original pixel intensities and testing anisotropic message passing, superpixels.
 
+## Novelty of Project and Relevance to DATASCI 347 
 
 ## Documentation:
 
