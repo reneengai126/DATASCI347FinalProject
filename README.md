@@ -22,7 +22,7 @@ AMD is a retinal disease and is the leading cause of blindness in the world. Glo
 ## Introduction: 
 What is the problem? For example, what are you trying to solve? Describe the motivation.
 
-Age-related macular degeneration (AMD) is a   Globally, there is estimated about 196 million people with Age-related macular degeneration and the number is projected to reach 288 million by 2040. Early diagnosis can significantly help reduce risk of significant vision loss, but AMD can be tricky to diagnose early because it develops quietly before vision changes happen at a later state. For early detection, there are three main key signs of AMD, choroidal neovascularization (CNV), Drusen, and DME.  DME   Choroidal Neovascularization (CNV),  sight threatening condition where abnormal blood vessels grow under the retina. Drusen, another hallmark feature of AMD are tiny yellow deposit of fats and proteins that build up in a retina. Although there are many hallmarks of AMD, in the early stages AMD is hard to diagnose through OCT images because small differences can show up that is not obvious but might be detected through machine learning models. 
+Age-related macular degeneration (AMD) is a disease that can possibly cause blindness if left untreated.  Globally, there is estimated about 196 million people with Age-related macular degeneration and the number is projected to reach 288 million by 2040. Early diagnosis can significantly help reduce risk of significant vision loss, but AMD can be tricky to diagnose early because it develops quietly before vision changes happen at a later state. For early detection, there are three main key signs of AMD, choroidal neovascularization (CNV), Drusen, and DME.  DME   Choroidal Neovascularization (CNV),  sight threatening condition where abnormal blood vessels grow under the retina. Drusen, another hallmark feature of AMD are tiny yellow deposit of fats and proteins that build up in a retina. Although there are many hallmarks of AMD, in the early stages AMD is hard to diagnose through OCT images because small differences can show up that is not obvious but might be detected through machine learning models. 
 
 Why is this problem interesting? Is this problem helping us solve a bigger task in some way? Where would we find use cases for this problem?
 
@@ -32,16 +32,14 @@ What is the approach you propose to tackle the problem? What approaches make sen
 Why is the approach a good approach compared with other competing methods? For example, did you find any reference for solving this problem previously? If there are, how does your approach differ from theirs?
 What are the key components of my approach and results? Also, include any specific limitations.
 
+In order to tackle the problem of DME, Drusen, and CNV classification, we propose a two step framework. The first is a convolutional neural network CNN, and the second method is a graph neural networks (GNN). Previous research has used convolutional neural networks to detect and classify AMD using OCT images. However, no research has applied a graph neural network to classify AMD. Graph neural networks differ from convolutional neural networks because in graph neural networks, a graph is constructed that adds the edges and nodes to the OCT images instead of processing regular grid data using fixed spatial filters, like in a CNN. Because GNNs has the ability  to process irregular, relationship heavy data made of nodes and edges, we hypothesize that our GNN will have a higher accuracy compared to a CNN.
+
 ## Setup: Set up the stage for your experimental results.
 Describe the dataset, including its basic statistics.
 Describe the experimental setup, including what models you are going to run, what parameters you plan to use, and what computing environment you will execute on.
 Describe the problem setup (e.g., for neural networks, describe the network that you are going to use in the experiments).
 
-
-Dataset: OCT-MNIST Dataset
-
-Images
-- Format: grayscale, 128×128 (16,384 pixels per scan)
+For the dataset, we first downloaded the OCT-MNIST Dataset, which included 128×128 grayscale images with 16,384 pixels per scan. 
 - Pixels: 0 to 255, scaled to 0 to 1 for modeling
 - Test set: separate patients; val is split from the training pool
 
@@ -88,7 +86,6 @@ Plain GNN:
 
 Bottom line result: 47.8% test accuracy; unweighted GCN exhibits poor minority-class recall, particularly for Drusen and DME.
 Mean test AUC 0.93. Drusen exhibits the weakest discrimination (AUC = 0.894, AP = 0.718), and the lowest class specific recall (44.0%).
-
 
 Result Comparison: CNN have a higher test accuracy for CNV, Drusen, and Normal compared with GNN, with GNN having a higher accuracy for DME
 Bias Variance tradeoff: CNN have higher bias and lower variance, while GNN is more flexible have higher variance and lower bias  
