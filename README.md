@@ -3,11 +3,11 @@ Yuhan Wu, Sam Wang, Renee Ngai, Alaina Cai
 
 ## How to Use the Code: 
 
-To implement the EDA: 
+To implement the EDA: refer to the notebook, OCTMNIST_EDA_final.ipynb
 
-To implement the CNN:
+To implement the CNN: run the notebook, datasci-347-cnn-test.ipynb
 
-To implement the GNN:
+To implement the GNN: 
 
 ## Title: A Neural Network Model Comparison: Choroidal Neovascularization (CNV) and Age-related Macular Degeneration (AMD) Detection via CNN and GNN 
 
