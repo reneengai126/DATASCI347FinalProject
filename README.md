@@ -39,12 +39,9 @@ Describe the dataset, including its basic statistics.
 Describe the experimental setup, including what models you are going to run, what parameters you plan to use, and what computing environment you will execute on.
 Describe the problem setup (e.g., for neural networks, describe the network that you are going to use in the experiments).
 
-For the dataset, we first downloaded the OCT-MNIST Dataset, which included 128×128 grayscale images with 16,384 pixels per scan. OCT-MNIST dataset is a retinal scans dataset from Med-MNIST. The dataset includes 109,309 total scans and and the dataset was split into train test and test set. The official split of the dataset was 97477 train set, 10832 validation set, and 1000 test set. The dataset was imbalanced with 47% normal and also 8% normal, so 
+For the dataset, we first downloaded the OCT-MNIST Dataset, which included 128×128 grayscale images with 16,384 pixels per scan. OCT-MNIST dataset is a retinal scans dataset from Med-MNIST. The dataset includes 109,309 total scans and and the dataset was split into train test and test set. The official split of the dataset was 97477 train set, 10832 validation set, and 1000 test set. The dataset was imbalanced with 47% normal and also 8% normal, so there is class imbalance in the dataset that we should address during the model training for Drusen and DME. The train dataset is imbalanced (47% normal, 8% drusen), but the test set is balanced at 250 samples per class
 
-Official Split: 97,477 train / 10,832 val / 1,000 test
-Train Set: Imbalanced (47% normal, 8% drusen)
-Test Set: Balanced at 250 samples per class
-
+We started the project by doing exploratory Data Analysis and principal component analysis (PCA)
 
 CNN 
 Environment: Trained with Google Colab T4 GPU
