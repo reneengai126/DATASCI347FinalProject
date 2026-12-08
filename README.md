@@ -41,16 +41,12 @@ Describe the problem setup (e.g., for neural networks, describe the network that
 
 For the dataset, we first downloaded the OCT-MNIST Dataset, which included 128×128 grayscale images with 16,384 pixels per scan. OCT-MNIST dataset is a retinal scans dataset from Med-MNIST. The dataset includes 109,309 total scans and and the dataset was split into train test and test set. The official split of the dataset was 97477 train set, 10832 validation set, and 1000 test set. The dataset was imbalanced with 47% normal and also 8% normal, so there is class imbalance in the dataset that we should address during the model training for Drusen and DME. The train dataset is imbalanced (47% normal, 8% drusen), but the test set is balanced at 250 samples per class
 
-We started the project by doing exploratory Data Analysis and principal component analysis (PCA)
+We started the project by doing exploratory Data Analysis and principal component analysis (PCA). In exploratory data analysis, we modeled the mean training image for the OCT images and the pixel wise variance, where Substantial overlap in intensity statistics suggest the local structural features may be important for classification.
 
-We then build a Convolutional Neural Network (CNN) model trained with Google Colab T4 GPU.
-Learned convolutional filters for spatial feature extraction: learning rate, batch size, and dropout
-Hyperparameter and class-weighting experiments
-Implemented in PyTorch.
+We then build a Convolutional Neural Network (CNN) model trained with Google Colab T4 GPU. For the CNN, we kept the original 128 x 128 pixel representation and learned convolutional filters for spatial feature extraction.
+The CNN model, which was implemented in Pytorch, was then learned convolutional filters for spatial feature extraction: learning rate, batch size, and dropout. Confusion matrices was then built for the CNN model, and hyperparameter tuning and class-weighting experiments was done to improve the accuracy and F1 macro score for the convolutional neural networks. The training brightness and training contrast was also visualized through box plots.
 
-GNN
- Region-based graph representation
-Graph convolution with neighborhood aggregation
+The last step was to build the GNN model. We started building the GNN model with regon-based graph representation and implemented graph convolution with neighborhood aggregation.
  64-node graph with spatial adjacency
  Implement GCN architecture using PyTorch Geometric
 
