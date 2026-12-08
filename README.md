@@ -3,7 +3,7 @@ Yuhan Wu, Sam Wang, Renee Ngai, Alaina Cai
 
 ## How to Use the Code: 
 
-To implement the EDA:
+To implement the EDA: 
 
 To implement the CNN:
 
@@ -43,8 +43,7 @@ For the dataset, we first downloaded the OCT-MNIST Dataset, which included 128×
 
 We started the project by doing exploratory Data Analysis and principal component analysis (PCA)
 
-CNN 
-Environment: Trained with Google Colab T4 GPU
+We then build a Convolutional Neural Network (CNN) model trained with Google Colab T4 GPU.
 Learned convolutional filters for spatial feature extraction: learning rate, batch size, and dropout
 Hyperparameter and class-weighting experiments
 Implemented in PyTorch.
