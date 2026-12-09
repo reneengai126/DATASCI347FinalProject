@@ -1,125 +1,105 @@
 # DATASCI 347 Final Project
+
 Yuhan Wu, Sam Wang, Renee Ngai, Alaina Cai
 
-## Documentation/How to Use the Code: 
+## Project
 
-To implement the EDA: refer to the notebook, OCTMNIST_EDA_final.ipynb
+**A Neural Network Model Comparison: Choroidal Neovascularization (CNV) and Age-related Macular Degeneration (AMD) Detection via CNN and GNN**
 
-To implement the CNN: run the notebook, datasci-347-cnn-test.ipynb
+This project explores classification of OCT-MNIST retinal scans into CNV, diabetic macular edema (DME), Drusen, and Normal classes. It compares image-based convolutional neural networks (CNNs) with a graph convolutional network (GCN), and includes exploratory data analysis (EDA) and PCA.
 
-To implement the GNN: 
+## Repository structure
 
-## Title: A Neural Network Model Comparison: Choroidal Neovascularization (CNV) and Age-related Macular Degeneration (AMD) Detection via CNN and GNN 
+```text
+.
+├── README.md
+├── .gitignore
+├── notebooks/
+│   ├── OCTMNIST_EDA_final.ipynb       # EDA and PCA
+│   ├── datasci-347-cnn-test.ipynb     # CNN experiments
+│   ├── datasci347-cnn-128 (1).ipynb   # Additional CNN notebook
+│   └── DATASCI_347_Project (1).ipynb  # Project/model experiments, including GNN work
+├── code/
+│   └── OCTMNIST_EDA.html              # Exported EDA report
+├── data/
+│   └── OCTMNIST_EDA.html              # EDA report copy; dataset is downloaded separately
+└── figures/
+    └── *.png                          # Project figures
+```
 
-## Abstract: In several sentences, summarize your project (e.g., think of a Tweet).
+The repository also contains a root-level CNN notebook (`datasci-347-cnn-final (1).ipynb`), an additional copy of the EDA HTML report, and some placeholder files. The OCT-MNIST image dataset is obtained through `medmnist` by the notebooks and is not stored in this repository.
 
-AMD is a retinal disease and is the leading cause of blindness in the world. Globally, there is estimated about 196 million people with Age-related macular degeneration and the number is projected to reach 288 million by 2040. Early diagnosis can significantly help reduce risk of significant vision loss, but AMD can be tricky to diagnose early because it develops quietly before vision changes happen at a later state. For early detection, there are three main key signs of AMD, choroidal neovascularization (CNV), Drusen, and DME. Throughout this research work we test the applications of CNN and GNN for classification of Drusen, DME, and CNV from the OCT- MNIST images dataset. The results overall show that CNN has a slightly higher test accuracy across the four classes compared to a GNN. Furture directions include Evaluate finer grained graphs that retain all original pixel intensities and testing anisotropic message passing, superpixels.
+## Setup
 
-## Novelty of Project and Relevance to DATASCI 347 
+The notebooks are designed for Jupyter or Google Colab. Colab is recommended for model training; enable a GPU runtime for the CNN and GNN where available. Training can also run on CPU but will be slower.
 
-## Introduction: 
-What is the problem? For example, what are you trying to solve? Describe the motivation.
+1. Clone the repository and enter its directory:
 
-Age-related macular degeneration (AMD) is a disease that can possibly cause blindness if left untreated.  Globally, there is estimated about 196 million people with Age-related macular degeneration and the number is projected to reach 288 million by 2040. Early diagnosis can significantly help reduce risk of significant vision loss, but AMD can be tricky to diagnose early because it develops quietly before vision changes happen at a later state. For early detection, there are three main key signs of AMD, choroidal neovascularization (CNV), Drusen, and DME.  DME   Choroidal Neovascularization (CNV),  sight threatening condition where abnormal blood vessels grow under the retina. Drusen, another hallmark feature of AMD are tiny yellow deposit of fats and proteins that build up in a retina. Although there are many hallmarks of AMD, in the early stages AMD is hard to diagnose through OCT images because small differences can show up that is not obvious but might be detected through machine learning models. 
+   ```bash
+   git clone https://github.com/reneengai126/DATASCI347FinalProject.git
+   cd DATASCI347FinalProject
+   ```
 
-Why is this problem interesting? Is this problem helping us solve a bigger task in some way? Where would we find use cases for this problem?
+2. Create and activate a Python environment (Python 3.10 or newer is recommended), then install the common notebook dependencies:
 
-The problem is interesting because due to increased population aging and the shortage of healthcare workers worldwide, machine learning frameworks can be used to solve the bigger tasks of accelerating early AMD detection in rural areas where there might be a shortage of healthcare access and resources. If there is a reliable GNN or CNN detection framework that can classify AMD accurately, then there can be use cases for this problem where in areas with physician or imaging specialist shortage, neural networks can be applied to help classify and quickly identify the three main hallmarks: CNV, DME, and Drusen of AMD in retinal OCT images for early detection. This ML model and problem has a global prevalence in rural healthcare access because in certain underdeveloped countries there might be shortage to eye clinics or healthcare workers, and ML Models can assist physicians in classifying and quickly identifying early hallmarks of AMD before symptoms develop.
+   ```bash
+   python -m venv .venv
+   # macOS/Linux
+   source .venv/bin/activate
+   # Windows PowerShell: .venv\\Scripts\\Activate.ps1
 
-What is the approach you propose to tackle the problem? What approaches make sense for this problem? Would they work well or not? Feel free to speculate here based on what we taught in class.
-Why is the approach a good approach compared with other competing methods? For example, did you find any reference for solving this problem previously? If there are, how does your approach differ from theirs?
-What are the key components of my approach and results? Also, include any specific limitations.
+   python -m pip install --upgrade pip
+   python -m pip install jupyterlab numpy pandas matplotlib seaborn scikit-learn medmnist
+   ```
 
-In order to tackle the problem of DME, Drusen, and CNV classification, we propose a two step framework. The first is a convolutional neural network CNN, and the second method is a graph neural networks (GNN). Previous research has used convolutional neural networks to detect and classify AMD using OCT images. However, no research has applied a graph neural network to classify AMD. Graph neural networks differ from convolutional neural networks because in graph neural networks, a graph is constructed that adds the edges and nodes to the OCT images instead of processing regular grid data using fixed spatial filters, like in a CNN. Because GNNs has the ability  to process irregular, relationship heavy data made of nodes and edges, we hypothesize that our GNN will have a higher accuracy compared to a CNN. 
+3. Install PyTorch for your operating system and CPU/GPU configuration using the [official PyTorch installation selector](https://pytorch.org/get-started/locally/). For the graph notebook, install the matching [PyTorch Geometric](https://pytorch-geometric.readthedocs.io/en/latest/install/installation.html) dependencies as well. Using Colab avoids most local CUDA/PyG setup issues.
 
-Previous research has documented the metrics for using a CNN model to classify retinal images. In fact, a research by Baba, Kumari, and Saxena have proposed a CNN model that has a test accuracy of 98% (Baba, et. al. 2024), but the model was generalized to retinal disease classification, and the research article mentioned the benefits of applying other ML models to improve test accuracy and macro F1 score, and also expanding the classification on OCT-MNIST datasets, which has more retinal images for classification. Another research by Feng et al. also performed a deep learning based detection of retinal disease using OCT images, but a CNN model was also applied for the OCT images. The approach is worthy to explore further compared to other competing methods, because while previous research have explored applying a CNN model to classify CNV, Drusen, DME, and Normal, no research article has ever explored applying a GNN model for AMD detection. Since retinal images have features that have the potential to be the nodes and graphs within a GNN model, it is interesting to look more into how GNN model accuracy for out of sample testing compare with CNN model classification metrics. This leads to our research question, Research question: Does explicitly modeling spatial relationships between image regions improve retinal disease classification compared with conventional CNNs?
+4. Start Jupyter:
 
-## Setup: Set up the stage for your experimental results.
-Describe the dataset, including its basic statistics.
-Describe the experimental setup, including what models you are going to run, what parameters you plan to use, and what computing environment you will execute on.
-Describe the problem setup (e.g., for neural networks, describe the network that you are going to use in the experiments).
+   ```bash
+   jupyter lab
+   ```
 
-For the dataset, we first downloaded the OCT-MNIST Dataset, which included 128×128 grayscale images with 16,384 pixels per scan. OCT-MNIST dataset is a retinal scans dataset from Med-MNIST. The dataset includes 109,309 total scans and and the dataset was split into train test and test set. The official split of the dataset was 97477 train set, 10832 validation set, and 1000 test set. The dataset was imbalanced with 47% normal and also 8% normal, so there is class imbalance in the dataset that we should address during the model training for Drusen and DME. The train dataset is imbalanced (47% normal, 8% drusen), but the test set is balanced at 250 samples per class.
+   Open the desired notebook from the `notebooks/` directory. In Colab, open the notebook from GitHub and select **Runtime → Change runtime type** to choose a GPU if available.
 
-We started the project by doing exploratory Data Analysis and principal component analysis (PCA). In exploratory data analysis, we modeled the mean training image for the OCT images and the pixel wise variance, where Substantial overlap in intensity statistics suggest the local structural features may be important for classification.
+The OCT-MNIST dataset is loaded and downloaded by the notebooks with `medmnist` (`OCTMNIST`). The first run therefore needs internet access and enough local or Colab storage for the dataset. Run notebook cells from top to bottom so imports, data loading, preprocessing, and model definitions are initialized in order.
 
-We then build a Convolutional Neural Network (CNN) model trained with Google Colab T4 GPU. For the CNN, we kept the original 128 x 128 pixel representation and learned convolutional filters for spatial feature extraction. The CNN model, which was implemented in Pytorch, was then learned convolutional filters for spatial feature extraction: learning rate, batch size, and dropout. Confusion matrices was then built for the CNN model, and hyperparameter tuning and class-weighting experiments was done to improve the accuracy and F1 macro score for the convolutional neural networks. The training brightness and training contrast was also visualized through box plots.
+## How to run the analyses
 
-The last step was to build the GNN model. We started building the GNN model with regon-based graph representation and implemented graph convolution with neighborhood aggregation.
- 64-node graph with spatial adjacency. We also implemented the GCN architecture using PyTorch Geometric. To build the GNN, we partitioned each 128x128 image into non-overlapping regions, with each region as a node. In our baseline construction, used 16-by-16 patches, yielding 64 nodes per image. We also average-pooled each patch to 8x8 array, flattened into 64 features. We also included the two normalized spatial coordinates of each patch centroid, allowing the model to retain information about where a region occurs within the imag and connected horizontally and vertically adjacent regions, producing an undirected graph with 112 edges. 
+### EDA and PCA
 
-## Results: Describe the results from your experiments.
+Open [`notebooks/OCTMNIST_EDA_final.ipynb`](notebooks/OCTMNIST_EDA_final.ipynb) and run all cells in order. The notebook loads OCT-MNIST, explores the class distributions and image examples, and produces summary visualizations and PCA-related analysis. An exported view of the analysis is available at [`code/OCTMNIST_EDA.html`](code/OCTMNIST_EDA.html).
 
-## Main results: Describe the main experimental results you have; this is where you highlight the most interesting findings.
+### CNN
 
-CNN Results:
+Open [`notebooks/datasci-347-cnn-test.ipynb`](notebooks/datasci-347-cnn-test.ipynb) and run all cells in order. The notebook downloads the dataset, preprocesses grayscale scans, trains and evaluates the CNN, and reports performance metrics. Additional CNN experiments are in `notebooks/datasci347-cnn-128 (1).ipynb` and the root-level `datasci-347-cnn-final (1).ipynb`. Use a GPU for practical training times. To reproduce a particular reported result, use the notebook and configuration corresponding to that experiment; runtimes, package versions, and random seeds can affect results.
 
-GNN Diagnostics: 
+### GNN / GCN
 
-Reconstruction error: mean absolute pixel difference between original image and reconstructed pooled representation
-Edge intensity contrast: mean absolute difference in regional mean intensities across connected nodes
-Smaller patches retain local image detail, thus preserving finer retinal structures. 
-Spatial edges exhibit 54.9% lower intensity contrast than degree-preserving random edges. 
-Horizontal patches reduce reconstruction error by 23.1% relative to square patches at the same node count; consistent with predominantly horizontal organization of retinal tissue
-Diagnostics evaluate representation properties, not classification performance.
+Open [`notebooks/DATASCI_347_Project (1).ipynb`](notebooks/DATASCI_347_Project%20(1).ipynb) and run the graph-model sections after the imports and dataset setup. The described graph representation partitions each OCT scan into 64 regions (16-by-16 patches), uses region features and spatial adjacency, and trains a GCN with PyTorch Geometric. This notebook is the project notebook containing the GNN experiment; it may also contain earlier data/model work. Install the PyTorch/PyG versions compatible with your runtime before running those cells. The graph experiments can require substantial memory and runtime, so use a GPU runtime where possible.
 
-Plain GNN: 
+## Dataset and experiment summary
 
-74.3% test accuracy (743/1000), up from 47.8% for the plain GNN. DME recall increased from 4.0% to 85.2%. Drusen increased from 0% to 44.0%, but remains the lowest among the four classes, often mistaken for CNV or Normal.
+OCT-MNIST contains 28 × 28 grayscale images in the standard `medmnist` dataset implementation (the project setup discussion also refers to 128 × 128 scans used in some model experiments). Its official splits contain 97,477 training, 10,832 validation, and 1,000 test examples across CNV, DME, Drusen, and Normal. The CNN learns spatial image features directly; the GNN represents image regions as graph nodes and aggregates neighborhood information. See the notebooks for the exact preprocessing, model configurations, and metrics used in each experiment.
 
-Bottom line result: 47.8% test accuracy; unweighted GCN exhibits poor minority-class recall, particularly for Drusen and DME.
-Mean test AUC 0.93. Drusen exhibits the weakest discrimination (AUC = 0.894, AP = 0.718), and the lowest class specific recall (44.0%).
+## Results summary
 
-Result Comparison: CNN have a higher test accuracy for CNV, Drusen, and Normal compared with GNN, with GNN having a higher accuracy for DME
-Bias Variance tradeoff: CNN have higher bias and lower variance, while GNN is more flexible have higher variance and lower bias  
+- The project reports a class-weighted/modified GCN test accuracy of 74.3% (743/1,000), compared with 47.8% for the plain GNN. DME recall increased from 4.0% to 85.2%; Drusen recall improved from 0% to 44.0% but remained the most challenging class.
+- The reported mean test AUC for the GNN was 0.93. Drusen had the lowest class AUC (0.894) and average precision (0.718).
+- The comparison found the CNN performed better for CNV, Drusen, and Normal, while the GNN performed better for DME.
+- Graph diagnostics found spatial edges had 54.9% lower intensity contrast than degree-preserving random edges. These diagnostics describe representation properties, not classification performance.
 
+Results can vary with notebook version, preprocessing, hyperparameters, dependencies, and hardware. Consult the notebooks for experiment-specific outputs.
 
-## Supplementary results: Describe the parameter choices you have made while running the experiments. Justify those choices.
+## Limitations and future work
 
-Changing the alpha values from 0 to 0.25, 0.5, 0.75, and 1.0 made me experiment with how alpha values change the weights within the CNN and impact the validation accuracy, but I found that  the validation accuracy is similar across different alpha values with the optimal validation accuracy at a weighted CNN alpha value of 0.75. Another parameter choice that I have made under this experiment is to have 25 epochs, because I found out that during  model training tool few number of epochs (at 10) results in early stopping and a lower accuracy and higher loss. However, an epoch of 25 is the optimal point where the model is not running for too long but still achieves a good accuracy and Macro F1 score. 
+Average pooling in the baseline graph reduces spatial detail; the fixed grid does not explicitly encode retinal anatomy; and class imbalance remains a challenge, especially for Drusen. Future directions include finer-grained graph representations, anisotropic message passing or superpixels, and alternative losses or class-balanced sampling.
 
-## Discussion: Discuss the results obtained above. If your results are very good, compare them with existing approaches you can find online. If your results are not as good as you had hoped for, make a good-faith diagnosis about what the problem is.
+## References
 
-Class weighting and architectural modifications improve GCN test accuracy from 47.8% to 74.3%, primarily through improved recognition of underrepresented classes.
-Average pooling reduces the effective pixel resolution of the baseline graph from 128 × 128 to 64 × 64, potentially obscuring subtle retinal abnormalities.
-Spatial edges capture greater local intensity similarity than randomized edges, but this does not necessarily translate into superior classification performance.
-Graph granularity, region geometry, information compression, and class imbalance are important considerations in graph-based retinal image classification.
-
-
-## Conclusion: In several sentences, summarize what you have done in this project.
-
-Throughout this project, we have tested and compared the results of GNN vs. CNN training for DME, Drusen, Normal, and CNV Classification under various parameters. We have established that CNN has a slightly  higher test accuracy for three classes DME, CNV, and normal while Drusen has a higher accuracy for the GNN. Overall, the CNN showed some overfitting as the training set accuracy was a little higher than the test set accuracy, so it shows that the model is less generalizable to outside data. GNN reported a 74.3% test accuracy (743/1000), up from 47.8% for the plain GNN. DME recall increased from 4.0% to 85.2%. Drusen increased from 0% to 44.0%, but remains the lowest among the four classes, often mistaken for CNV or Normal.
-
-Limitations: 
-
-Information compression: average pooling reduces the spatial detail available to the baseline GCN.
-Fixed-graph topology: uniform grids do not explicitly represent retinal anatomy.
-Class imbalance: minority class recognition remains a challenge.
-
-Future Directions: 
-
-Evaluate finer grained graphs that retain all original pixel intensities
-Test anisotropic message passing, superpixels.
-Look into alternative loss functions and class-balanced sampling.
-
-
-## References: Put any links, papers, blog posts, or GitHub repositories that you have borrowed from/found useful here.
-
-Baba S, Pammi K, Priyank S. Retinal Disease Classification Using Custom CNN Model From OCT Images,
-Procedia Computer Science, Volume 235, 2024, Pages 3142-3152, ISSN 1877-0509, https://doi.org/10.1016/j.procs.2024.04.297.
-
-Wong, W. L., Su, X., Li, X., Cheung, C. M. G., Klein, R., Cheng, C.-Y., & Wong, T. Y. (2014). Global prevalence of age-related macular degeneration and disease burden projection for 2020 and 2040: a systematic review and meta-analysis. The Lancet Global Health, 2(2), e106–e116. https://doi.org/10.1016/S2214-109X(13)70145-1 
-
-Roy, A. G., Conjeti, S., Karri, S. P. K., Sheet, D., Katouzian, A., Wachinger, C., & Navab, N. (2017). ReLayNet: retinal layer and fluid segmentation of macular optical coherence tomography using fully convolutional networks. Biomedical optics express, 8(8), 3627–3642. https://doi.org/10.1364/BOE.8.003627
-
-Daniel S. Kermany, Michael Goldbaum, Wenjia Cai, Carolina C.S. Valentim, Huiying Liang, Sally L. Baxter, Alex McKeown, Ge Yang, Xiaokang Wu, Fangbing Yan, Justin Dong, Made K. Prasadha, Jacqueline Pei, Magdalene Y.L. Ting, Jie Zhu, Christina Li, Sierra Hewett, Jason Dong, Ian Ziyar, Alexander Shi, Runze Zhang, Lianghong Zheng, Rui Hou, William Shi, Xin Fu, Yaou Duan, Viet A.N. Huu, Cindy Wen, Edward D. Zhang, Charlotte L. Zhang, Oulan Li, Xiaobo Wang, Michael A. Singer, Xiaodong Sun, Jie Xu, Ali Tafreshi, M. Anthony Lewis, Huimin Xia, Kang Zhang. (2018). Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning. Cell, Volume 172, Issue 5, 2018, Pages 1122-1131.e9, ISSN 0092-8674. https://doi.org/10.1016/j.cell.2018.02.010.
-
-C. Ellis Wisely, Alexander Richardson, Ricardo Henao, Cason B. Robbins, Justin P. Ma, Dong Wang, Kim G. Johnson, Andy J. Liu, Dilraj S. Grewal, Sharon Fekrat (2024).. A Convolutional Neural Network Using Multimodal Retinal Imaging for Differentiation of Mild Cognitive Impairment from Normal Cognition. Ophthalmology Science, Volume 4, Issue 1, 2024, 100355, ISSN 2666-9145, https://doi.org/10.1016/j.xops.2023.100355.
-
-Luo, W., Li, Y., Urtasun, R., & Zemel, R. (2017). Understanding the effective receptive field in deep convolutional neural networks (arXiv:1701.04128). arXiv. https://doi.org/10.48550/arXiv.1701.04128
-
-Qian, J., Tao, L., Gong, C., Xu, J., & Luo, Y. (2025). Classifying retinal diseases via pyramid vision graph convolutional network for optical coherence tomography images. Biomedical optics express, 16(6), 2312–2326. https://doi.org/10.1364/BOE.558731
-
-
-
-
+- Baba, S., Pammi, K., & Priyank, S. (2024). Retinal Disease Classification Using Custom CNN Model From OCT Images. *Procedia Computer Science, 235*, 3142–3152. https://doi.org/10.1016/j.procs.2024.04.297
+- Wong, W. L., et al. (2014). Global prevalence of age-related macular degeneration and disease burden projection for 2020 and 2040: a systematic review and meta-analysis. *The Lancet Global Health, 2*(2), e106–e116. https://doi.org/10.1016/S2214-109X(13)70145-1
+- Roy, A. G., et al. (2017). ReLayNet: retinal layer and fluid segmentation of macular optical coherence tomography using fully convolutional networks. *Biomedical Optics Express, 8*(8), 3627–3642. https://doi.org/10.1364/BOE.8.003627
+- Kermany, D. S., et al. (2018). Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning. *Cell, 172*(5), 1122–1131.e9. https://doi.org/10.1016/j.cell.2018.02.010
+- Luo, W., Li, Y., Urtasun, R., & Zemel, R. (2017). Understanding the effective receptive field in deep convolutional neural networks. https://doi.org/10.48550/arXiv.1701.04128
+- Qian, J., et al. (2025). Classifying retinal diseases via pyramid vision graph convolutional network for optical coherence tomography images. *Biomedical Optics Express, 16*(6), 2312–2326. https://doi.org/10.1364/BOE.558731
