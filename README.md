@@ -32,33 +32,27 @@ What are the key components of my approach and results? Also, include any specif
 
 In order to tackle the problem of DME, Drusen, and CNV classification, we propose a two step framework. The first is a convolutional neural network CNN, and the second method is a graph neural networks (GNN). Previous research has used convolutional neural networks to detect and classify AMD using OCT images. However, no research has applied a graph neural network to classify AMD. Graph neural networks differ from convolutional neural networks because in graph neural networks, a graph is constructed that adds the edges and nodes to the OCT images instead of processing regular grid data using fixed spatial filters, like in a CNN. Because GNNs has the ability  to process irregular, relationship heavy data made of nodes and edges, we hypothesize that our GNN will have a higher accuracy compared to a CNN. 
 
-Previous research has documented the metrics for using a CNN model to classify retinal images. In fact, a research by Baba, Kumari, and Saxena have proposed a CNN model that has a test accuracy of 98% (Baba, et. al. 2024), but the model was generalized to retinal disease classification, and the research article mentioned the benefits of applying other ML models to improve test accuracy and macro F1 score, and also expanding the classification on OCT-MNIST datasets, which has more retinal images for classification. Another research by Feng et al. also performed a deep learning based detection of retinal disease using OCT images, but a CNN model was also applied for the OCT images. The approach is worthy to explore further compared to other competing methods, because while previous research have explored applying a CNN model to classify CNV, Drusen, DME, and Normal, no research article has ever explored applying a GNN model for AMD detection. Since retinal images have features that have the potential to be the nodes and graphs within a GNN model, it is interesting to look more into how GNN model accuracy for out of sample testing compare with CNN model classification metrics.
+Previous research has documented the metrics for using a CNN model to classify retinal images. In fact, a research by Baba, Kumari, and Saxena have proposed a CNN model that has a test accuracy of 98% (Baba, et. al. 2024), but the model was generalized to retinal disease classification, and the research article mentioned the benefits of applying other ML models to improve test accuracy and macro F1 score, and also expanding the classification on OCT-MNIST datasets, which has more retinal images for classification. Another research by Feng et al. also performed a deep learning based detection of retinal disease using OCT images, but a CNN model was also applied for the OCT images. The approach is worthy to explore further compared to other competing methods, because while previous research have explored applying a CNN model to classify CNV, Drusen, DME, and Normal, no research article has ever explored applying a GNN model for AMD detection. Since retinal images have features that have the potential to be the nodes and graphs within a GNN model, it is interesting to look more into how GNN model accuracy for out of sample testing compare with CNN model classification metrics. This leads to our research question, Research question: Does explicitly modeling spatial relationships between image regions improve retinal disease classification compared with conventional CNNs?
 
 ## Setup: Set up the stage for your experimental results.
 Describe the dataset, including its basic statistics.
 Describe the experimental setup, including what models you are going to run, what parameters you plan to use, and what computing environment you will execute on.
 Describe the problem setup (e.g., for neural networks, describe the network that you are going to use in the experiments).
 
-For the dataset, we first downloaded the OCT-MNIST Dataset, which included 128×128 grayscale images with 16,384 pixels per scan. OCT-MNIST dataset is a retinal scans dataset from Med-MNIST. The dataset includes 109,309 total scans and and the dataset was split into train test and test set. The official split of the dataset was 97477 train set, 10832 validation set, and 1000 test set. The dataset was imbalanced with 47% normal and also 8% normal, so there is class imbalance in the dataset that we should address during the model training for Drusen and DME. The train dataset is imbalanced (47% normal, 8% drusen), but the test set is balanced at 250 samples per class
+For the dataset, we first downloaded the OCT-MNIST Dataset, which included 128×128 grayscale images with 16,384 pixels per scan. OCT-MNIST dataset is a retinal scans dataset from Med-MNIST. The dataset includes 109,309 total scans and and the dataset was split into train test and test set. The official split of the dataset was 97477 train set, 10832 validation set, and 1000 test set. The dataset was imbalanced with 47% normal and also 8% normal, so there is class imbalance in the dataset that we should address during the model training for Drusen and DME. The train dataset is imbalanced (47% normal, 8% drusen), but the test set is balanced at 250 samples per class.
 
 We started the project by doing exploratory Data Analysis and principal component analysis (PCA). In exploratory data analysis, we modeled the mean training image for the OCT images and the pixel wise variance, where Substantial overlap in intensity statistics suggest the local structural features may be important for classification.
 
-We then build a Convolutional Neural Network (CNN) model trained with Google Colab T4 GPU. For the CNN, we kept the original 128 x 128 pixel representation and learned convolutional filters for spatial feature extraction.
-The CNN model, which was implemented in Pytorch, was then learned convolutional filters for spatial feature extraction: learning rate, batch size, and dropout. Confusion matrices was then built for the CNN model, and hyperparameter tuning and class-weighting experiments was done to improve the accuracy and F1 macro score for the convolutional neural networks. The training brightness and training contrast was also visualized through box plots.
+We then build a Convolutional Neural Network (CNN) model trained with Google Colab T4 GPU. For the CNN, we kept the original 128 x 128 pixel representation and learned convolutional filters for spatial feature extraction. The CNN model, which was implemented in Pytorch, was then learned convolutional filters for spatial feature extraction: learning rate, batch size, and dropout. Confusion matrices was then built for the CNN model, and hyperparameter tuning and class-weighting experiments was done to improve the accuracy and F1 macro score for the convolutional neural networks. The training brightness and training contrast was also visualized through box plots.
 
 The last step was to build the GNN model. We started building the GNN model with regon-based graph representation and implemented graph convolution with neighborhood aggregation.
- 64-node graph with spatial adjacency
- Implement GCN architecture using PyTorch Geometric
-
- Partitioned each 128x128 image into non-overlapping regions, with each region as a node.
-In our baseline construction, used 16-by-16 patches, yielding 64 nodes per image.
-Average-pooled each patch to 8x8 array, flattened into 64 features.
-Included the two normalized spatial coordinates of each patch centroid, allowing the model to retain information about where a region occurs within the image.
-Connected horizontally and vertically adjacent regions, producing an undirected graph with 112 edges. 
+ 64-node graph with spatial adjacency. We also implemented the GCN architecture using PyTorch Geometric. To build the GNN, we partitioned each 128x128 image into non-overlapping regions, with each region as a node. In our baseline construction, used 16-by-16 patches, yielding 64 nodes per image. We also average-pooled each patch to 8x8 array, flattened into 64 features. We also included the two normalized spatial coordinates of each patch centroid, allowing the model to retain information about where a region occurs within the imag and connected horizontally and vertically adjacent regions, producing an undirected graph with 112 edges. 
 
 ## Results: Describe the results from your experiments.
 
 ## Main results: Describe the main experimental results you have; this is where you highlight the most interesting findings.
+
+CNN Results:
 
 GNN Diagnostics: 
 
@@ -86,8 +80,6 @@ Changing the alpha values from 0 to 0.25, 0.5, 0.75, and 1.0 made me experiment 
 
 ## Discussion: Discuss the results obtained above. If your results are very good, compare them with existing approaches you can find online. If your results are not as good as you had hoped for, make a good-faith diagnosis about what the problem is.
 
-Research question: Does explicitly modeling spatial relationships between image regions improve retinal disease classification compared with conventional CNNs?
-
 Class weighting and architectural modifications improve GCN test accuracy from 47.8% to 74.3%, primarily through improved recognition of underrepresented classes.
 Average pooling reduces the effective pixel resolution of the baseline graph from 128 × 128 to 64 × 64, potentially obscuring subtle retinal abnormalities.
 Spatial edges capture greater local intensity similarity than randomized edges, but this does not necessarily translate into superior classification performance.
@@ -112,6 +104,9 @@ Look into alternative loss functions and class-balanced sampling.
 
 
 ## References: Put any links, papers, blog posts, or GitHub repositories that you have borrowed from/found useful here.
+
+Baba S, Pammi K, Priyank S. Retinal Disease Classification Using Custom CNN Model From OCT Images,
+Procedia Computer Science, Volume 235, 2024, Pages 3142-3152, ISSN 1877-0509, https://doi.org/10.1016/j.procs.2024.04.297.
 
 Wong, W. L., Su, X., Li, X., Cheung, C. M. G., Klein, R., Cheng, C.-Y., & Wong, T. Y. (2014). Global prevalence of age-related macular degeneration and disease burden projection for 2020 and 2040: a systematic review and meta-analysis. The Lancet Global Health, 2(2), e106–e116. https://doi.org/10.1016/S2214-109X(13)70145-1 
 
