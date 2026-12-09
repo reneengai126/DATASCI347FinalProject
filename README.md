@@ -1,7 +1,7 @@
 # DATASCI 347 Final Project
 Yuhan Wu, Sam Wang, Renee Ngai, Alaina Cai
 
-## How to Use the Code: 
+## Documentation/How to Use the Code: 
 
 To implement the EDA: refer to the notebook, OCTMNIST_EDA_final.ipynb
 
@@ -17,8 +17,6 @@ AMD is a retinal disease and is the leading cause of blindness in the world. Glo
 
 ## Novelty of Project and Relevance to DATASCI 347 
 
-## Documentation:
-
 ## Introduction: 
 What is the problem? For example, what are you trying to solve? Describe the motivation.
 
@@ -32,7 +30,9 @@ What is the approach you propose to tackle the problem? What approaches make sen
 Why is the approach a good approach compared with other competing methods? For example, did you find any reference for solving this problem previously? If there are, how does your approach differ from theirs?
 What are the key components of my approach and results? Also, include any specific limitations.
 
-In order to tackle the problem of DME, Drusen, and CNV classification, we propose a two step framework. The first is a convolutional neural network CNN, and the second method is a graph neural networks (GNN). Previous research has used convolutional neural networks to detect and classify AMD using OCT images. However, no research has applied a graph neural network to classify AMD. Graph neural networks differ from convolutional neural networks because in graph neural networks, a graph is constructed that adds the edges and nodes to the OCT images instead of processing regular grid data using fixed spatial filters, like in a CNN. Because GNNs has the ability  to process irregular, relationship heavy data made of nodes and edges, we hypothesize that our GNN will have a higher accuracy compared to a CNN.
+In order to tackle the problem of DME, Drusen, and CNV classification, we propose a two step framework. The first is a convolutional neural network CNN, and the second method is a graph neural networks (GNN). Previous research has used convolutional neural networks to detect and classify AMD using OCT images. However, no research has applied a graph neural network to classify AMD. Graph neural networks differ from convolutional neural networks because in graph neural networks, a graph is constructed that adds the edges and nodes to the OCT images instead of processing regular grid data using fixed spatial filters, like in a CNN. Because GNNs has the ability  to process irregular, relationship heavy data made of nodes and edges, we hypothesize that our GNN will have a higher accuracy compared to a CNN. 
+
+Previous research has documented the metrics for using a CNN model to classify retinal images. In fact, a research by Baba, Kumari, and Saxena have proposed a CNN model that has a test accuracy of 98% (Baba, et. al. 2024), but the model was generalized to retinal disease classification, and the research article mentioned the benefits of applying other ML models to improve test accuracy and macro F1 score, and also expanding the classification on OCT-MNIST datasets, which has more retinal images for classification. Another research by Feng et al. also performed a deep learning based detection of retinal disease using OCT images, but a CNN model was also applied for the OCT images. The approach is worthy to explore further compared to other competing methods, because while previous research have explored applying a CNN model to classify CNV, Drusen, DME, and Normal, no research article has ever explored applying a GNN model for AMD detection. Since retinal images have features that have the potential to be the nodes and graphs within a GNN model, it is interesting to look more into how GNN model accuracy for out of sample testing compare with CNN model classification metrics.
 
 ## Setup: Set up the stage for your experimental results.
 Describe the dataset, including its basic statistics.
