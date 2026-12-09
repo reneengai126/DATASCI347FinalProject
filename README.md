@@ -84,36 +84,39 @@ Yuhan Wu, Sam Wang, Renee Ngai, Alaina Cai
 **A Neural Network Model Comparison: Choroidal Neovascularization (CNV) and Age-related Macular Degeneration (AMD) Detection via CNN and GNN**
 
 CNN Results:
-This project explores classification of OCT-MNIST retinal scans into CNV, diabetic macular edema (DME), Drusen, and Normal classes. It compares image-based convolutional neural networks (CNNs) with a graph convolutional network (GCN), and includes exploratory data analysis (EDA) and PCA.
+For the CNN classification, the CNV and normal on the test set has a high accuracy at 100% for CNV, 96.4% for normal, and 79.6% for DME. The test accuracy is lowest at 46.0% for drusen. For the validation vs. test set comparison, the validation set has a higher accuracy and Macro F1 score for than the test set. The accuracy for the validation set for the best epoch is 96.4%, while the test accuracy is 80%. Overall, the validation set has a higher accuracy and Macro F1 score compared to the test set, showing that there is some overfitting in the CNN model, causing it to be less generalizable to test data due to the model overfitting and requires hyperparameter tuning to prevent overfitting. The CNN Loss, Accuracy, and Macro F1 score was also evaluated, and the training and validation performance improved over 25 epochs. The final checkpoint was selected at epoch 23. Hyperparameter tuning was done to evaluate validation accuracy across weighted, soft weighted, and unweighted CNN from alpha = 0.25 to alpha = 1. Validation accuracy varies by only 0.76 percentage points across all configurations.  The highest reported validation accuracy occurs at 𝛼 = 0.75, but only marginally exceeds the alternatives.
 
 GNN Diagnostics: 
 
-Reconstruction error: mean absolute pixel difference between original image and reconstructed pooled representation
-Edge intensity contrast: mean absolute difference in regional mean intensities across connected nodes
-Smaller patches retain local image detail, thus preserving finer retinal structures. 
+For GNN, nodes were constructed through partitioning each 128 × 128 image into 64 nonoverlapping 16 × 16 pixel regions. Node features were constructed through average-pooling each patch to an 8 × 8 array and flattening the array and append two normalized centroid coordinates. 
+66 features per node. Edges connect horizontally and vertically adjacent regions. 
+
+GNN was evaluated on 128 training images, with 32 images randomly sampled from each class. Finer patch representations reduce reconstruction error; 8 × 8 patches retain all original pixel intensities.
 Spatial edges exhibit 54.9% lower intensity contrast than degree-preserving random edges. 
 Horizontal patches reduce reconstruction error by 23.1% relative to square patches at the same node count; consistent with predominantly horizontal organization of retinal tissue
 Diagnostics evaluate representation properties, not classification performance.
 
 Plain GNN: 
-The repository also contains a root-level CNN notebook (`datasci-347-cnn-final (1).ipynb`), an additional copy of the EDA HTML report, and some placeholder files. The OCT-MNIST image dataset is obtained through `medmnist` by the notebooks and is not stored in this repository.
-
-74.3% test accuracy (743/1000), up from 47.8% for the plain GNN. DME recall increased from 4.0% to 85.2%. Drusen increased from 0% to 44.0%, but remains the lowest among the four classes, often mistaken for CNV or Normal.
-## Setup
-
-Bottom line result: 47.8% test accuracy; unweighted GCN exhibits poor minority-class recall, particularly for Drusen and DME.
-Mean test AUC 0.93. Drusen exhibits the weakest discrimination (AUC = 0.894, AP = 0.718), and the lowest class specific recall (44.0%).
-The notebooks are designed for Jupyter or Google Colab. Colab is recommended for model training; enable a GPU runtime for the CNN and GNN where available. Training can also run on CPU but will be slower.
-
-Result Comparison: CNN have a higher test accuracy for CNV, Drusen, and Normal compared with GNN, with GNN having a higher accuracy for DME
-Bias Variance tradeoff: CNN have higher bias and lower variance, while GNN is more flexible have higher variance and lower bias  
+For the plain GNN composed of 8x8 grid of 16x16-pixel patches, three GCN layers with a hidden dimension of 64, plain cross-entropy, the model predicts almost every image as CNV or Normal, the two largest classes and getsets 0 of 250 Drusen and 10 of 250 DME right; they are 8% and 10% of the training images
+74.3% test accuracy (743/1000), up from 47.8% for the plain GNN. DME recall increased from 4.0% to 85.2%. Drusen increased from 0% to 44.0%, but remains the lowest among the four classes, often mistaken for CNV or Normal. 47.8% test accuracy; unweighted GNN exhibits poor minority-class recall, particularly for Drusen and DME.
 
 ## Supplementary results: Describe the parameter choices you have made while running the experiments. Justify those choices.
 
 Changing the alpha values from 0 to 0.25, 0.5, 0.75, and 1.0 made me experiment with how alpha values change the weights within the CNN and impact the validation accuracy, but I found that  the validation accuracy is similar across different alpha values with the optimal validation accuracy at a weighted CNN alpha value of 0.75. Another parameter choice that I have made under this experiment is to have 25 epochs, because I found out that during  model training tool few number of epochs (at 10) results in early stopping and a lower accuracy and higher loss. However, an epoch of 25 is the optimal point where the model is not running for too long but still achieves a good accuracy and Macro F1 score. 
 
+For the improved weighted GNN, we weight each class in the loss by N / (4 x class count), so a mistake on a rare class costs more. Drusen (8% of training images) gets weight 3.14 and DME 2.39; Normal gets 0.53 and CNV 0.73. For Residual connections, each GNN layer adds its output back to its input: 
+x + GNN(x). This lets a deeper, wider model (4 layers of 128 instead of 3 of 64) train well and keeps each patch's own features after averaging with its neighbors. Same graph and training schedule as the plain GNN (AdamW), up to 25 epochs, early stopping on validation loss). The combined modifications increased test accuracy from 47.8% to 74.3%. The weighted GNN had 74.3% test accuracy (743/1000), up 26.5 percentage points from 47.8% for the plain GNN. DME recall increased from 4.0% to 85.2%. Drusen increased from 0% to 44.0%, but remains the lowest among the four classes, often mistaken for CNV or Normal.
+
 ## Discussion: Discuss the results obtained above. If your results are very good, compare them with existing approaches you can find online. If your results are not as good as you had hoped for, make a good-faith diagnosis about what the problem is.
 
+
+The CNN achieved the highest overall classification performance among our implemented models.
+Spatial graph representations captured measurable local intensity relationships but did not yield superior overall classification.
+Graph construction, information preservation, and learning architecture remain important considerations for graph-based retinal image classification.
+The effectiveness of graph-based learning depends not only on the model architecture, but also on how the underlying image structure is represented.
+
+Overall, the plain GNN had 47.8% test accuracy; unweighted GCN exhibits poor minority-class recall, particularly for Drusen and DME. For the CNN, the mean test AUC 0.93. Drusen exhibits the weakest discrimination (AUC = 0.894, AP = 0.718), and the lowest class specific recall (44.0%). CNN have a higher test accuracy for CNV, Drusen, and Normal compared with GNN, with GNN having a higher accuracy for DME
+CNN have higher bias and lower variance, while GNN is more flexible have higher variance and lower bias  
 
 Class weighting and architectural modifications improve GCN test accuracy from 47.8% to 74.3%, primarily through improved recognition of underrepresented classes.
 Average pooling reduces the effective pixel resolution of the baseline graph from 128 × 128 to 64 × 64, potentially obscuring subtle retinal abnormalities.
@@ -125,21 +128,9 @@ Graph granularity, region geometry, information compression, and class imbalance
   
 
 Throughout this project, we have tested and compared the results of GNN vs. CNN training for DME, Drusen, Normal, and CNV Classification under various parameters. We have established that CNN has a slightly  higher test accuracy for three classes DME, CNV, and normal while Drusen has a higher accuracy for the GNN. Overall, the CNN showed some overfitting as the training set accuracy was a little higher than the test set accuracy, so it shows that the model is less generalizable to outside data. GNN reported a 74.3% test accuracy (743/1000), up from 47.8% for the plain GNN. DME recall increased from 4.0% to 85.2%. Drusen increased from 0% to 44.0%, but remains the lowest among the four classes, often mistaken for CNV or Normal.
-   Open the desired notebook from the `notebooks/` directory. In Colab, open the notebook from GitHub and select **Runtime → Change runtime type** to choose a GPU if available.
 
-Limitations: 
-The OCT-MNIST dataset is loaded and downloaded by the notebooks with `medmnist` (`OCTMNIST`). The first run therefore needs internet access and enough local or Colab storage for the dataset. Run notebook cells from top to bottom so imports, data loading, preprocessing, and model definitions are initialized in order.
+For limitations, this includes Information compression, where patch pooling reduces the spatial detail available to the baseline GCN. Another limitation is fixed-graph topology: uniform grids do not explicitly represent retinal anatomy. Class imbalance is also a limitation, where minority class recognition remains challenging. Future directions include investigating anisotropic patches, superpixels, and retinal layer-based graphs and evaluating finer grained graphs that retain all original pixel intensities.
 
-Information compression: average pooling reduces the spatial detail available to the baseline GCN.
-Fixed-graph topology: uniform grids do not explicitly represent retinal anatomy.
-Class imbalance: minority class recognition remains a challenge.
-## How to run the analyses
-
-Future Directions: 
-
-## Dataset and experiment summary
-
-OCT-MNIST contains 28 × 28 grayscale images in the standard `medmnist` dataset implementation (the project setup discussion also refers to 128 × 128 scans used in some model experiments). Its official splits contain 97,477 training, 10,832 validation, and 1,000 test examples across CNV, DME, Drusen, and Normal. The CNN learns spatial image features directly; the GNN represents image regions as graph nodes and aggregates neighborhood information. See the notebooks for the exact preprocessing, model configurations, and metrics used in each experiment.
 
 ## Results summary
 
