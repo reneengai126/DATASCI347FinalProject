@@ -1,3 +1,4 @@
+# A Neural Network Model Comparison: Choroidal Neovascularization (CNV) and Age-related Macular Degeneration (AMD) Detection via CNN and GNN 
 Yuhan Wu, Sam Wang, Renee Ngai, Alaina Cai
 
 ## Repository structure
