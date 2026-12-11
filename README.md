@@ -98,7 +98,7 @@ Spatial edges exhibit 54.9% lower intensity contrast than degree-preserving rand
 Horizontal patches reduce reconstruction error by 23.1% relative to square patches at the same node count; consistent with predominantly horizontal organization of retinal tissue
 Diagnostics evaluate representation properties, not classification performance.
 
-![CNN](figures/Screenshot%202026-12-11%200000644.png)
+![CNN](figures/Screenshot%202026-12-11%20000644.png)
 
 Plain GNN: 
 For the plain GNN composed of 8x8 grid of 16x16-pixel patches, three GCN layers with a hidden dimension of 64, plain cross-entropy, the model predicts almost every image as CNV or Normal, the two largest classes and getsets 0 of 250 Drusen and 10 of 250 DME right; they are 8% and 10% of the training images
@@ -106,7 +106,7 @@ For the plain GNN composed of 8x8 grid of 16x16-pixel patches, three GCN layers 
 
 ## Supplementary results: Describe the parameter choices you have made while running the experiments. Justify those choices.
 
-![CNN](figures/Screenshot%202026-12-11%200000624.png)
+![CNN](figures/Screenshot%202026-12-11%20000624.png)
 
 Changing the alpha values from 0 to 0.25, 0.5, 0.75, and 1.0 made me experiment with how alpha values change the weights within the CNN and impact the validation accuracy, but I found that  the validation accuracy is similar across different alpha values with the optimal validation accuracy at a weighted CNN alpha value of 0.75. Another parameter choice that I have made under this experiment is to have 25 epochs, because I found out that during  model training tool few number of epochs (at 10) results in early stopping and a lower accuracy and higher loss. However, an epoch of 25 is the optimal point where the model is not running for too long but still achieves a good accuracy and Macro F1 score. 
 
