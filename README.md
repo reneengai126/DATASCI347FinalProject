@@ -149,14 +149,11 @@ For limitations, this includes Information compression, where patch pooling redu
 
 ## Limitations and future work
 
-Average pooling in the baseline graph reduces spatial detail; the fixed grid does not explicitly encode retinal anatomy; and class imbalance remains a challenge, especially for Drusen. Future directions include finer-grained graph representations, anisotropic message passing or superpixels, and alternative losses or class-balanced sampling.
+A major limitation is that average pooling in the baseline graph reduces spatial detail; the fixed grid does not explicitly encode retinal anatomy. Another limitation that can be addressed in the future is that class imbalance remains a challenge, especially for Drusen. Future directions include finer-grained graph representations, anisotropic message passing or superpixels, and alternative losses or class-balanced sampling.
 
+## Relevance to DATASCI 347 
 
-## Relevance to DATASCI 347 (⅓ of total grade; We will assign three levels: Good, Average, Below Average). 
-
-For example, does the project use any ML models studied during the lectures; Does the project build on ideas or questions discussed in any part of the course? 
-
-The project uses CNN and PCA, which is studied during the lecture and builds on the ideas of bias variance tradeoff, PCA dimensionality reduction, and how neural networks work, and extends on the neural network lecture to build GNN. 
+The project uses CNN and PCA, which is studied during the lecture and builds on the ideas of bias variance tradeoff, PCA dimensionality reduction, and how neural networks work, and extends on the neural network lecture to build GNN. The project also emphasizes the use of neural networks on image classification tasks to expand upon the image classification examples illustrated in the neural network lecture.
 
 
 ## Novelty of the project
