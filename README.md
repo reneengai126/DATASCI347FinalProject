@@ -84,7 +84,7 @@ Throughout this project, we have tested and compared the results of GNN vs. CNN 
 
 ## Main results: Describe the main experimental results you have; this is where you highlight the most interesting findings.
 
-![CNN](figures/Screenshot 2026-12-10 234823.png)
+![CNN](figures/Screenshot%202026-12-10%20234823.png)
 
 CNN Results:
 For the CNN classification, the CNV and normal on the test set has a high accuracy at 100% for CNV, 96.4% for normal, and 79.6% for DME. The test accuracy is lowest at 46.0% for drusen. For the validation vs. test set comparison, the validation set has a higher accuracy and Macro F1 score for than the test set. The accuracy for the validation set for the best epoch is 96.4%, while the test accuracy is 80%. Overall, the validation set has a higher accuracy and Macro F1 score compared to the test set, showing that there is some overfitting in the CNN model, causing it to be less generalizable to test data due to the model overfitting and requires hyperparameter tuning to prevent overfitting. The CNN Loss, Accuracy, and Macro F1 score was also evaluated, and the training and validation performance improved over 25 epochs. The final checkpoint was selected at epoch 23. Hyperparameter tuning was done to evaluate validation accuracy across weighted, soft weighted, and unweighted CNN from alpha = 0.25 to alpha = 1. Validation accuracy varies by only 0.76 percentage points across all configurations.  The highest reported validation accuracy occurs at 𝛼 = 0.75, but only marginally exceeds the alternatives.
@@ -99,6 +99,7 @@ Spatial edges exhibit 54.9% lower intensity contrast than degree-preserving rand
 Horizontal patches reduce reconstruction error by 23.1% relative to square patches at the same node count; consistent with predominantly horizontal organization of retinal tissue
 Diagnostics evaluate representation properties, not classification performance.
 
+
 Plain GNN: 
 For the plain GNN composed of 8x8 grid of 16x16-pixel patches, three GCN layers with a hidden dimension of 64, plain cross-entropy, the model predicts almost every image as CNV or Normal, the two largest classes and getsets 0 of 250 Drusen and 10 of 250 DME right; they are 8% and 10% of the training images
 74.3% test accuracy (743/1000), up from 47.8% for the plain GNN. DME recall increased from 4.0% to 85.2%. Drusen increased from 0% to 44.0%, but remains the lowest among the four classes, often mistaken for CNV or Normal. 47.8% test accuracy; unweighted GNN exhibits poor minority-class recall, particularly for Drusen and DME.
@@ -106,6 +107,8 @@ For the plain GNN composed of 8x8 grid of 16x16-pixel patches, three GCN layers 
 ## Supplementary results: Describe the parameter choices you have made while running the experiments. Justify those choices.
 
 Changing the alpha values from 0 to 0.25, 0.5, 0.75, and 1.0 made me experiment with how alpha values change the weights within the CNN and impact the validation accuracy, but I found that  the validation accuracy is similar across different alpha values with the optimal validation accuracy at a weighted CNN alpha value of 0.75. Another parameter choice that I have made under this experiment is to have 25 epochs, because I found out that during  model training tool few number of epochs (at 10) results in early stopping and a lower accuracy and higher loss. However, an epoch of 25 is the optimal point where the model is not running for too long but still achieves a good accuracy and Macro F1 score. 
+
+![GNN](figures/Screenshot%202026-12-10%20234853.png)
 
 For the improved weighted GNN, we weight each class in the loss by N / (4 x class count), so a mistake on a rare class costs more. Drusen (8% of training images) gets weight 3.14 and DME 2.39; Normal gets 0.53 and CNV 0.73. For Residual connections, each GNN layer adds its output back to its input: 
 x + GNN(x). This lets a deeper, wider model (4 layers of 128 instead of 3 of 64) train well and keeps each patch's own features after averaging with its neighbors. Same graph and training schedule as the plain GNN (AdamW), up to 25 epochs, early stopping on validation loss). The combined modifications increased test accuracy from 47.8% to 74.3%. The weighted GNN had 74.3% test accuracy (743/1000), up 26.5 percentage points from 47.8% for the plain GNN. DME recall increased from 4.0% to 85.2%. Drusen increased from 0% to 44.0%, but remains the lowest among the four classes, often mistaken for CNV or Normal.
