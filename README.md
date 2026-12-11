@@ -76,7 +76,6 @@ We then build a Convolutional Neural Network (CNN) model trained with Google Col
 
 The last step was to build the GNN model. We started building the GNN model with regon-based graph representation and implemented graph convolution with neighborhood aggregation.
  64-node graph with spatial adjacency. We also implemented the GCN architecture using PyTorch Geometric. To build the GNN, we partitioned each 128x128 image into non-overlapping regions, with each region as a node. In our baseline construction, used 16-by-16 patches, yielding 64 nodes per image. We also average-pooled each patch to 8x8 array, flattened into 64 features. We also included the two normalized spatial coordinates of each patch centroid, allowing the model to retain information about where a region occurs within the imag and connected horizontally and vertically adjacent regions, producing an undirected graph with 112 edges. 
-Yuhan Wu, Sam Wang, Renee Ngai, Alaina Cai
 
 ## Results: Describe the results from your experiments.
 
@@ -108,10 +107,10 @@ For the plain GNN composed of 8x8 grid of 16x16-pixel patches, three GCN layers 
 
 Changing the alpha values from 0 to 0.25, 0.5, 0.75, and 1.0 made me experiment with how alpha values change the weights within the CNN and impact the validation accuracy, but I found that  the validation accuracy is similar across different alpha values with the optimal validation accuracy at a weighted CNN alpha value of 0.75. Another parameter choice that I have made under this experiment is to have 25 epochs, because I found out that during  model training tool few number of epochs (at 10) results in early stopping and a lower accuracy and higher loss. However, an epoch of 25 is the optimal point where the model is not running for too long but still achieves a good accuracy and Macro F1 score. 
 
-![GNN](figures/Screenshot%202026-12-10%20234853.png)
-
 For the improved weighted GNN, we weight each class in the loss by N / (4 x class count), so a mistake on a rare class costs more. Drusen (8% of training images) gets weight 3.14 and DME 2.39; Normal gets 0.53 and CNV 0.73. For Residual connections, each GNN layer adds its output back to its input: 
 x + GNN(x). This lets a deeper, wider model (4 layers of 128 instead of 3 of 64) train well and keeps each patch's own features after averaging with its neighbors. Same graph and training schedule as the plain GNN (AdamW), up to 25 epochs, early stopping on validation loss). The combined modifications increased test accuracy from 47.8% to 74.3%. The weighted GNN had 74.3% test accuracy (743/1000), up 26.5 percentage points from 47.8% for the plain GNN. DME recall increased from 4.0% to 85.2%. Drusen increased from 0% to 44.0%, but remains the lowest among the four classes, often mistaken for CNV or Normal.
+
+![GNN](figures/Screenshot%202026-12-10%20234853.png)
 
 ## Discussion: Discuss the results obtained above. If your results are very good, compare them with existing approaches you can find online. If your results are not as good as you had hoped for, make a good-faith diagnosis about what the problem is.
 
