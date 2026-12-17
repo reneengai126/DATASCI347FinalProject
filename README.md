@@ -30,7 +30,7 @@ Yuhan Wu, Sam Wang, Renee Ngai, Alaina Cai
     └── ...                         # Additional project figures
 ```
 
-### How to Run each Analysis
+## How to Run Each Analysis
 ### EDA and PCA
 
 Open [`notebooks/OCTMNIST_EDA_final.ipynb`](notebooks/OCTMNIST_EDA_final.ipynb) and run all cells in order. The notebook loads OCT-MNIST, explores the class distributions and image examples, and produces summary visualizations and PCA-related analysis. An exported view of the analysis is available at [OCTMNIST_EDA.html](data/OCTMNIST_EDA.html).
@@ -114,7 +114,7 @@ Graph representation diagnostics additionally demonstrated that region granulari
 Several limitations remain. The baseline graph representation introduces information compression through average pooling, while its fixed-grid connectivity does not explicitly encode retinal anatomy. Class imbalance remains challenging for both architectures, and differences in representation, architecture, and training procedures prevent us from isolating their individual effects on classification performance. Future work should investigate controlled ablation experiments, alternative representations, class-sensitive learning objectives, and external clinical validation.
 
 
-## Setup: Set up the stage for your experimental results.
+## Setup
 *Describe the dataset, including its basic statistics. Describe the problem setup (e.g., for neural networks, describe the network that you are going to use in the experiments). Describe the experimental setup, including what models you are going to run, what parameters you plan to use, and what computing environment you will execute on.*
 
 ### Dataset
@@ -222,7 +222,7 @@ Increasing the number of principal components substantially improved training ac
 
 *Figure: Normalized test confusion matrix using 66 principal components and classification accuracy across different numbers of components.*
 
-These results suggest that preserving global image variance does not necessarily preserve sufficient discriminative information for accurate linear classification.
+These results suggest that preserving global image variance does not necessarily preserve sufficient discriminative information for accurate linear classification. The PCA-based classifier was fitted using a balanced subset of 5,000 training images. Consequently, differences in performance relative to the neural networks may reflect differences in both training sample size and model architecture.
 
 #### CNN Results
 
@@ -270,6 +270,11 @@ The relatively high AUROC alongside lower class-specific recall illustrates the 
 
 Ten graph configurations were evaluated on a balanced subset of 128 training images, with 32 images from each class. These experiments investigated how graph construction affects information preservation and spatial relationships independently of classifier training.
 
+Two quantitative metrics were used to characterize graph representations:
+
+- **Mean absolute reconstruction error (MAE):** The mean absolute difference between original and reconstructed pixel intensities, measured on the normalized intensity scale [0, 1].
+- **Mean edge intensity contrast:** The mean absolute difference in regional average pixel intensities across connected nodes.
+
 ##### Region Granularity
 
 Finer patches reduced mean absolute pixel reconstruction error. The 8 × 8 patch configuration retained all original pixel intensities, although it increased the graph from 64 to 256 nodes relative to the baseline representation.
@@ -288,7 +293,7 @@ These results illustrate a trade-off between information preservation and graph 
 
 ##### Spatial Connectivity
 
-Spatial edges exhibited 54.9% lower mean intensity contrast than degree-preserving randomized edges, consistently across all four classes.
+Spatial edges exhibited 54.9% lower mean intensity contrast overall than degree-preserving randomized edges, with similar reductions observed across all four classes.
 
 ![Spatial versus randomized connectivity](figures/edge_contrast.png)
 
