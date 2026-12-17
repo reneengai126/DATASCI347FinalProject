@@ -1,22 +1,33 @@
 # A Neural Network Model Comparison: Choroidal Neovascularization (CNV) and Age-related Macular Degeneration (AMD) Detection via CNN and GNN 
 Yuhan Wu, Sam Wang, Renee Ngai, Alaina Cai
 
-## Repository structure
+## Repository Structure
+
 ```text
 .
 ├── README.md
 ├── .gitignore
 ├── notebooks/
-│   ├── OCTMNIST_EDA_final.ipynb       # EDA and PCA
-│   ├── datasci-347-cnn-test.ipynb     # CNN experiments
-│   ├── datasci347-cnn-128 (1).ipynb   # Additional CNN notebook
-│   └── DATASCI_347_Project (1).ipynb  # Project/model experiments, including GNN work
-├── code/
-│   └── OCTMNIST_EDA.html              # Exported EDA report
+│   ├── OCTMNIST_EDA_final.ipynb 
+│   ├── OCTMNIST_128_Graph_Construction.ipynb
+│   ├── octmnist_graphs.py
+│   ├── datasci-347-cnn-test.ipynb
+│   ├── datasci347-exploratory-cnn-with-hyperparameter-tuning.ipynb
+│   ├── datasci-347-gnn-4class.ipynb
+│   └── DATASCI_347_GNN_final_128.ipynb
 ├── data/
-│   └── OCTMNIST_EDA.html              # EDA report copy; dataset is downloaded separately
+│   ├── OCTMNIST_EDA.html
+│   ├── diagnostic_summary.csv
+│   ├── diagnostics_by_class.csv
+│   ├── graph_structure.csv
+│   └── graph_configs.json
 └── figures/
-    └── *.png                          # Project figures
+    ├── graph_overlays.png
+    ├── patch_reconstruction.png
+    ├── pooling_loss.png
+    ├── edge_contrast.png
+    ├── patch_geometry_comparison.png
+    └── ...                         # Additional project figures
 ```
 
 ### How to Run each Analysis
@@ -51,6 +62,7 @@ Retinal diseases can lead to significant vision impairment if not detected and m
 
 In this project, we investigate the classification of retinal OCT images into four categories: choroidal neovascularization (CNV), diabetic macular edema (DME), Drusen, and Normal. We aim to understand whether different image representations and neural network architectures can improve the recognition of disease-specific structural patterns.
 
+
 *Why is this problem interesting? Is this problem helping us solve a bigger task in some way? Where would we find use cases for this problem?*
 
 Automated retinal image classification has potential applications in clinician-assisted screening, diagnostic decision support, and the prioritization of scans for specialist review. These applications may be particularly valuable in healthcare settings with limited access to ophthalmologists or retinal imaging specialists.
@@ -58,6 +70,7 @@ Automated retinal image classification has potential applications in clinician-a
 Beyond improving classification accuracy, medical image analysis requires consideration of the types of errors a model makes. For example, misclassifying an abnormal scan as Normal may have different clinical consequences from incorrectly distinguishing between two retinal abnormalities.
 
 Understanding how different learning architectures perform across disease classes can therefore inform model selection, screening workflows, and the development of evaluation metrics that better reflect clinical priorities.
+
 
 *What is the approach you propose to tackle the problem? What approaches make sense for this problem? Would they work well or not? Feel free to speculate here based on what we taught in class.*
 
@@ -69,6 +82,7 @@ Given the layered organization of retinal tissue, we initially hypothesized that
 
 Our central research question is: **Does explicitly modeling spatial relationships between image regions improve retinal disease classification compared with conventional CNNs?**
 
+
 *Why is the approach a good approach compared with other competing methods? For example, did you find any reference for solving this problem previously? If there are, how does your approach differ from theirs?*
 
 CNNs are well established in medical image classification, including retinal OCT analysis (Kermany et al., 2018). Their learnable spatial filters are well suited to detecting local patterns such as tissue boundaries, textures, and structural abnormalities. Doerrich et al. (2025) report a mean ResNet-18 test accuracy of 84.03% on OCTMNIST at a resolution of 128 × 128, providing an external reference for our experiments.
@@ -78,6 +92,7 @@ Graph neural networks offer an alternative approach by representing images as in
 Rather than developing a substantially more complex architecture, our project compares relatively simple CNN and GCN implementations on the same benchmark dataset. We examine overall classification performance, disease-specific recall, and the effects of class-sensitive learning objectives. We also conduct graph representation diagnostics to better understand the methodological choices underlying graph-based classification.
 
 This comparison allows us to investigate whether the potential representational advantages of graph-based learning translate into improved predictive performance.
+
 
 *What are the key components of my approach and results? Also, include any specific limitations.*
 
