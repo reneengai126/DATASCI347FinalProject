@@ -180,6 +180,8 @@ The modified GCN was designed to improve minority-class recognition and investig
 
 ## Results
 
+### Main Results
+
 #### Overall Classification Performance
 
 | Model | Test Accuracy |
@@ -187,91 +189,156 @@ The modified GCN was designed to improve minority-class recognition and investig
 | PCA + Logistic Regression | 35.0% |
 | Plain GCN | 47.8% |
 | Modified GCN | 74.3% |
-| CNN | 80.5% |
+| CNN | **80.5%** |
 
-### CNN versus Modified GCN
+#### CNN versus Modified GCN
 
 | Test Metric | CNN | Modified GCN |
 |---|---:|---:|
-| CNV Recall | 100.0% | 92.0% |
-| DME Recall | 79.6% | 85.2% |
-| Drusen Recall | 46.0% | 44.0% |
-| Normal Recall | 96.4% | 76.0% |
-| Overall Accuracy | 80.5% | 74.3% |
-| Macro F1 | 80.2% | 73.0% |
+| CNV Recall | **100.0%** | 92.0% |
+| DME Recall | 79.6% | **85.2%** |
+| Drusen Recall | **46.0%** | 44.0% |
+| Normal Recall | **96.4%** | 76.0% |
+| Overall Accuracy | **80.5%** | 74.3% |
+| Macro F1 | **80.2%** | 73.0% |
 
 The CNN achieved higher overall test accuracy and macro F1, although the modified GCN achieved higher DME recall. Drusen remained the most challenging class for both architectures.
 
 The combined class-weighting and architectural modifications increased GCN test accuracy by 26.5 percentage points, primarily through improved minority-class recognition.
 
-### Main Results
+#### PCA Results
 
-![CNN](figures/Screenshot%202026-12-10%20234823.png)
+Approximately 90% of image variance was explained by 66 principal components. The leading principal components primarily captured global image characteristics, including brightness and retinal position, while the disease classes exhibited substantial overlap in the projected feature space.
+
+![PCA projections and leading principal components](figures/Screenshot%202026-12-10%20234922.png)
+
+*Figure: Projection of retinal OCT images onto the first two principal components and visualization of the first four principal components.*
+
+Logistic regression using 66 principal components achieved 35.0% test accuracy, compared with a chance-level accuracy of 25% on the balanced test set.
+
+Increasing the number of principal components substantially improved training accuracy but did not produce corresponding improvements in test accuracy.
+
+![PCA classification performance and component sensitivity](figures/Screenshot%202026-12-10%20234935.png)
+
+*Figure: Normalized test confusion matrix using 66 principal components and classification accuracy across different numbers of components.*
+
+These results suggest that preserving global image variance does not necessarily preserve sufficient discriminative information for accurate linear classification.
 
 #### CNN Results
 
 The CNN achieved 80.5% test accuracy and a macro F1 score of 80.2%. Class-specific recall was highest for CNV (100.0%) and Normal (96.4%), followed by DME (79.6%) and Drusen (46.0%).
 
-At the selected checkpoint, validation accuracy reached 96.4%, compared with 80.5% on the test set. This performance gap indicates weaker generalization to the test set, although its underlying causes have not been isolated.
+![CNN test confusion matrix and validation–test performance comparison](figures/Screenshot%202026-12-10%20234823.png)
 
-Training and validation performance improved over 25 epochs, with the final checkpoint selected at epoch 23. Hyperparameter tuning was done to evaluate validation accuracy across weighted, soft weighted, and unweighted CNN from alpha = 0.25 to alpha = 1. Validation accuracy varies by only 0.76 percentage points across all configurations.  The highest reported validation accuracy occurs at 𝛼 = 0.75, but only marginally exceeds the alternatives.
+*Figure: Normalized CNN test confusion matrix and comparison of validation and test performance.*
 
-**GNN Diagnostics** 
+At the selected checkpoint, validation accuracy reached 96.4%, compared with 80.5% on the test set. This performance gap indicates weaker generalization to the test set, although its underlying causes have not been isolated. Differences in class distributions between the validation and test sets may also contribute to the observed gap.
 
-### Graph Representation Diagnostics
-
-Ten graph configurations were evaluated on a balanced subset of 128 training images, with 32 images from each class.
-
-#### Region Granularity
-
-Finer patches reduced mean absolute pixel reconstruction error. The 8 × 8 patch configuration retained all original pixel intensities, although it increased the graph from 64 to 256 nodes relative to the baseline representation.
-
-![Pooling loss across patch sizes](figures/pooling_loss.png)
-
-#### Spatial Connectivity
-
-Spatial edges exhibited 54.9% lower mean intensity contrast than degree-preserving randomized edges, demonstrating that spatial adjacency captures measurable local intensity relationships.
-
-![Spatial versus randomized connectivity](figures/edge_contrast.png)
-
-#### Directional Region Geometry
-
-Horizontal patches reduced reconstruction error by 23.1% relative to square patches while maintaining the same number of nodes and node features. This finding is consistent with the layered organization of retinal tissue and motivates anatomically informed graph representations.
-
-![Patch geometry comparison](figures/patch_geometry_comparison.png)
-
-These diagnostics evaluate representation properties rather than classification performance.
-
-Complete quantitative results are available in the [Diagnostic Summary](data/diagnostic_summary.csv) and [Class-Specific Diagnostics](data/diagnostics_by_class.csv). Additional structural validation results are available in [graph_structure.csv](data/graph_structure.csv).
+Training and validation performance improved over 25 epochs, with the final checkpoint selected at epoch 23. Additional class-weighting experiments are presented in Supplementary Results.
 
 #### GCN Results
 
-The plain GCN achieved 47.8% test accuracy and predominantly predicted CNV and Normal, the two majority classes in the training dataset. It correctly classified only 10 of 250 DME scans and none of the 250 Drusen scans.
+The plain GCN achieved 47.8% test accuracy and predominantly predicted CNV and Normal, the two most prevalent classes in the training dataset. It correctly classified only 10 of 250 DME scans and none of the 250 Drusen scans.
 
 The modified GCN incorporated class weighting, residual connections, additional graph convolution layers, and increased hidden dimensionality. These combined modifications increased test accuracy to 74.3%, an improvement of 26.5 percentage points.
 
-| Class | Plain GCN Recall | Modified GCN Recall |
-|---|---:|---:|
-| CNV | 96.0% | 92.0% |
-| DME | 4.0% | 85.2% |
-| Drusen | 0.0% | 44.0% |
-| Normal | 91.2% | 76.0% |
+| Class | Plain GCN Recall | Modified GCN Recall | Change (pp) |
+|---|---:|---:|---:|
+| CNV | 96.0% | 92.0% | −4.0 |
+| DME | 4.0% | 85.2% | +81.2 |
+| Drusen | 0.0% | 44.0% | +44.0 |
+| Normal | 91.2% | 76.0% | −15.2 |
+| Overall Accuracy | 47.8% | 74.3% | +26.5 |
 
-The modifications substantially improved minority-class recognition, although CNV and Normal recall decreased.
+The modifications substantially improved minority-class recognition, although CNV and Normal recall decreased. This highlights the importance of evaluating class-specific performance alongside aggregate accuracy.
+
+![Modified GCN normalized test confusion matrix](figures/Screenshot%202026-12-10%20234853.png)
+
+*Figure: Normalized test confusion matrix for the modified GCN, which achieved 74.3% overall test accuracy.*
+
+Despite substantial improvements over the plain GCN, Drusen remained difficult to distinguish from CNV and Normal.
 
 The modified GCN achieved a macro one-versus-rest test AUROC of approximately 0.932. Drusen exhibited the weakest discrimination (AUROC = 0.894, average precision = 0.718) and the lowest class-specific recall (44.0%).
 
-## Supplementary Results
+![GCN one-vs-rest ROC and precision-recall curves](figures/Screenshot%202026-12-01%20143406.png)
+
+*Figure: One-versus-rest receiver operating characteristic (ROC) and precision-recall curves for the GCN.*
+
+The relatively high AUROC alongside lower class-specific recall illustrates the distinction between a model's ability to rank observations by class probability and its performance when assigning final class labels.
+
+#### Graph Representation Diagnostics
+
+Ten graph configurations were evaluated on a balanced subset of 128 training images, with 32 images from each class. These experiments investigated how graph construction affects information preservation and spatial relationships independently of classifier training.
+
+##### Region Granularity
+
+Finer patches reduced mean absolute pixel reconstruction error. The 8 × 8 patch configuration retained all original pixel intensities, although it increased the graph from 64 to 256 nodes relative to the baseline representation.
+
+| Patch Size | Nodes | Reconstruction MAE |
+|---|---:|---:|
+| 32 × 32 | 16 | 0.02772 |
+| 16 × 16 | 64 | 0.01669 |
+| 8 × 8 | 256 | 0.00000 |
+
+![Pooling loss across patch sizes](figures/pooling_loss.png)
+
+*Figure: Mean absolute pixel reconstruction error across different region granularities.*
+
+These results illustrate a trade-off between information preservation and graph complexity. Finer representations preserve more pixel-level detail but require more nodes and edges for graph-based learning.
+
+##### Spatial Connectivity
+
+Spatial edges exhibited 54.9% lower mean intensity contrast than degree-preserving randomized edges, consistently across all four classes.
+
+![Spatial versus randomized connectivity](figures/edge_contrast.png)
+
+*Figure: Mean edge intensity contrast for spatial and degree-preserving randomized adjacency across the four classes.*
+
+This finding demonstrates that spatial adjacency captures measurable local intensity relationships within OCT images. Neighboring regions tend to exhibit greater intensity similarity than arbitrarily connected regions, providing empirical motivation for spatially structured graph construction.
+
+##### Directional Region Geometry
+
+Horizontal 8 × 32 patches reduced reconstruction error by 23.1% relative to square 16 × 16 patches while maintaining the same number of nodes and node features.
+
+| Patch Geometry | Nodes | Reconstruction MAE |
+|---|---:|---:|
+| Horizontal (8 × 32) | 64 | 0.01284 |
+| Square (16 × 16) | 64 | 0.01669 |
+| Vertical (32 × 8) | 64 | 0.02507 |
+
+![Patch geometry comparison](figures/patch_geometry_comparison.png)
+
+*Figure: Mean absolute reconstruction error across horizontal, square, and vertical region geometries at a fixed node count and feature dimensionality.*
+
+This finding is consistent with the predominantly horizontal organization of retinal layers. Preserving vertical image detail while compressing information horizontally may improve pixel information retention without increasing the feature-storage budget.
+
+These diagnostics evaluate representation properties rather than classification performance. Further controlled experiments are necessary to determine whether alternative graph representations improve predictive performance.
+
+Complete quantitative results are available in the [Diagnostic Summary](data/diagnostic_summary.csv) and [Class-Specific Diagnostics](data/diagnostics_by_class.csv). Additional structural validation results and configuration specifications are available in [graph_structure.csv](data/graph_structure.csv) and [graph_configs.json](data/graph_configs.json).
+
+### Supplementary Results
 
 #### CNN Hyperparameter Tuning
 
 We investigated class-weighting configurations using alpha values of 0, 0.25, 0.5, 0.75, and 1.0 to examine the sensitivity of validation accuracy to different weighting strengths.
 
+| Class-Weighting Configuration | Validation Accuracy |
+|---|---:|
+| Unweighted (α = 0) | 94.10% |
+| Weighted (α = 0.25) | 94.37% |
+| Soft-weighted (α = 0.50) | 94.35% |
+| Weighted (α = 0.75) | **94.41%** |
+| Weighted (α = 1.00) | 93.65% |
+
+![CNN hyperparameter tuning results](figures/Screenshot%202026-12-11%20000624.png)
+
+*Figure: Validation accuracy across CNN class-weighting configurations.*
+
 Validation accuracy varied by only 0.76 percentage points across the evaluated configurations. The highest reported validation accuracy occurred at alpha = 0.75, although its advantage over the alternatives was marginal.
 
-A maximum training budget of 25 epochs was selected after shorter training runs exhibited lower performance. This provided a practical balance between computational cost and model performance. The final checkpoint was selected at epoch 23.
+These results suggest that aggregate validation accuracy was relatively insensitive to the evaluated weighting strengths. Further examination of class-specific recall would help determine whether similar overall accuracies conceal differences in minority-class recognition.
 
-![CNN](figures/Screenshot%202026-12-11%20000624.png)
+A maximum training budget of 25 epochs was selected after shorter training runs exhibited lower performance. This provided a practical balance between computational cost and model performance. The final checkpoint was selected at epoch 23.
 
 #### GCN Class Weighting and Residual Learning
 
@@ -281,15 +348,22 @@ $$
 w_c = \frac{N}{4n_c},
 $$
 
-where N is the total number of training images and n_c is the number of training images in class c.
+where $N$ is the total number of training images and $n_c$ is the number of training images in class $c$.
 
-The resulting class weights were 0.73 for CNV, 2.39 for DME, 3.14 for Drusen, and 0.53 for Normal. This weighting scheme increases the contribution of underrepresented classes to the training loss.
+| Class | Training Proportion | Class Weight |
+|---|---:|---:|
+| CNV | 34.4% | 0.73 |
+| DME | 10.5% | 2.39 |
+| Drusen | 8.0% | 3.14 |
+| Normal | 47.2% | 0.53 |
+
+This weighting scheme increases the contribution of underrepresented classes to the training loss, encouraging the model to improve recognition of minority classes rather than predominantly predicting the most prevalent classes.
 
 Residual connections were introduced alongside an increase in network depth from three to four GCN layers and hidden dimensionality from 64 to 128. These modifications were intended to improve optimization, model capacity, and the preservation of node-level features during neighborhood aggregation.
 
-Both GCN configurations used AdamW, a maximum of 25 epochs, and early stopping based on validation loss. The combined modifications improved test accuracy and minority-class recall, although their individual contributions have not been isolated through controlled ablation experiments.
+Both GCN configurations used AdamW, a maximum of 25 epochs, and early stopping based on validation loss.
 
-![GNN](figures/Screenshot%202026-12-10%20234853.png)
+The combined modifications improved test accuracy and minority-class recall, although their individual contributions have not been isolated through controlled ablation experiments.
 
 
 ## Discussion
