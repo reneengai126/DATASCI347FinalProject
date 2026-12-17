@@ -1,0 +1,143 @@
+{
+  "dataset": "octmnist",
+  "image_size": 128,
+  "source": "https://zenodo.org/records/10519652/files/octmnist_128.npz?download=1",
+  "md5": "0a97e76651ace45c5d943ee3f65b63ae",
+  "label_map": {
+    "0": "CNV",
+    "1": "DME",
+    "2": "Drusen",
+    "3": "Normal"
+  },
+  "split_counts": {
+    "train": 97477,
+    "val": 10832,
+    "test": 1000
+  },
+  "seed": 347,
+  "selected_baseline": "baseline_16_grid4",
+  "diagnostic_per_class": 32,
+  "configs": {
+    "baseline_16_grid4": {
+      "name": "baseline_16_grid4",
+      "height": 16,
+      "width": 16,
+      "adjacency": "grid4",
+      "feature_mode": "pixels",
+      "pool": 8,
+      "include_pos": true,
+      "seed": 347
+    },
+    "coarse_32_grid4": {
+      "name": "coarse_32_grid4",
+      "height": 32,
+      "width": 32,
+      "adjacency": "grid4",
+      "feature_mode": "pixels",
+      "pool": 8,
+      "include_pos": true,
+      "seed": 347
+    },
+    "fine_8_grid4": {
+      "name": "fine_8_grid4",
+      "height": 8,
+      "width": 8,
+      "adjacency": "grid4",
+      "feature_mode": "pixels",
+      "pool": 8,
+      "include_pos": true,
+      "seed": 347
+    },
+    "diagonal_16_grid8": {
+      "name": "diagonal_16_grid8",
+      "height": 16,
+      "width": 16,
+      "adjacency": "grid8",
+      "feature_mode": "pixels",
+      "pool": 8,
+      "include_pos": true,
+      "seed": 347
+    },
+    "random_16": {
+      "name": "random_16",
+      "height": 16,
+      "width": 16,
+      "adjacency": "random",
+      "feature_mode": "pixels",
+      "pool": 8,
+      "include_pos": true,
+      "seed": 347
+    },
+    "horizontal_8x32": {
+      "name": "horizontal_8x32",
+      "height": 8,
+      "width": 32,
+      "adjacency": "grid4",
+      "feature_mode": "pixels",
+      "pool": 8,
+      "include_pos": true,
+      "seed": 347
+    },
+    "vertical_32x8": {
+      "name": "vertical_32x8",
+      "height": 32,
+      "width": 8,
+      "adjacency": "grid4",
+      "feature_mode": "pixels",
+      "pool": 8,
+      "include_pos": true,
+      "seed": 347
+    },
+    "baseline_combined": {
+      "name": "baseline_combined",
+      "height": 16,
+      "width": 16,
+      "adjacency": "grid4",
+      "feature_mode": "combined",
+      "pool": 8,
+      "include_pos": true,
+      "seed": 347
+    },
+    "baseline_no_pos": {
+      "name": "baseline_no_pos",
+      "height": 16,
+      "width": 16,
+      "adjacency": "grid4",
+      "feature_mode": "pixels",
+      "pool": 8,
+      "include_pos": false,
+      "seed": 347
+    },
+    "baseline_no_edges": {
+      "name": "baseline_no_edges",
+      "height": 16,
+      "width": 16,
+      "adjacency": "none",
+      "feature_mode": "pixels",
+      "pool": 8,
+      "include_pos": true,
+      "seed": 347
+    }
+  },
+  "active_configs": [
+    "baseline_16_grid4",
+    "coarse_32_grid4",
+    "fine_8_grid4",
+    "diagonal_16_grid8",
+    "random_16",
+    "horizontal_8x32",
+    "vertical_32x8",
+    "baseline_combined",
+    "baseline_no_pos",
+    "baseline_no_edges"
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "torch-geometric": "2.8.1",
+    "networkx": "3.7",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2"
+  },
+  "note": "No model training or test-set tuning; feature and topology choices are provisional."
+}
