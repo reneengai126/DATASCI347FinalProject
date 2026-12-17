@@ -33,7 +33,7 @@ Yuhan Wu, Sam Wang, Renee Ngai, Alaina Cai
 ### How to Run each Analysis
 ### EDA and PCA
 
-Open [`notebooks/OCTMNIST_EDA_final.ipynb`](notebooks/OCTMNIST_EDA_final.ipynb) and run all cells in order. The notebook loads OCT-MNIST, explores the class distributions and image examples, and produces summary visualizations and PCA-related analysis. An exported view of the analysis is available at [`code/OCTMNIST_EDA.html`](code/OCTMNIST_EDA.html).
+Open [`notebooks/OCTMNIST_EDA_final.ipynb`](notebooks/OCTMNIST_EDA_final.ipynb) and run all cells in order. The notebook loads OCT-MNIST, explores the class distributions and image examples, and produces summary visualizations and PCA-related analysis. An exported view of the analysis is available at [OCTMNIST_EDA.html](data/OCTMNIST_EDA.html).
 
 ### CNN
 
@@ -57,8 +57,6 @@ The graph-based classification experiments are available in the following notebo
 
 The experiments investigate graph convolutional networks for retinal disease classification, including class weighting and residual architectural modifications. Install compatible versions of PyTorch and PyTorch Geometric before executing the notebooks. A GPU runtime is recommended for model training.
 
-
-## Title: A Neural Network Model Comparison: Choroidal Neovascularization (CNV) and Age-related Macular Degeneration (AMD) Detection via CNN and GNN 
 
 ## Abstract
 
@@ -182,7 +180,7 @@ The modified GCN was designed to improve minority-class recognition and investig
 
 ## Results
 
-### Overall Classification Performance
+#### Overall Classification Performance
 
 | Model | Test Accuracy |
 |---|---:|
@@ -206,12 +204,17 @@ The CNN achieved higher overall test accuracy and macro F1, although the modifie
 
 The combined class-weighting and architectural modifications increased GCN test accuracy by 26.5 percentage points, primarily through improved minority-class recognition.
 
-## Main results: Describe the main experimental results you have; this is where you highlight the most interesting findings.
+### Main Results
 
 ![CNN](figures/Screenshot%202026-12-10%20234823.png)
 
-**CNN Results:**
-For the CNN classification, the CNV and normal on the test set has a high accuracy at 100% for CNV, 96.4% for normal, and 79.6% for DME. The test accuracy is lowest at 46.0% for drusen. For the validation vs. test set comparison, the validation set has a higher accuracy and Macro F1 score for than the test set. The accuracy for the validation set for the best epoch is 96.4%, while the test accuracy is 80%. Overall, the validation set has a higher accuracy and Macro F1 score compared to the test set, showing that there is some overfitting in the CNN model, causing it to be less generalizable to test data due to the model overfitting and requires hyperparameter tuning to prevent overfitting. The CNN Loss, Accuracy, and Macro F1 score was also evaluated, and the training and validation performance improved over 25 epochs. The final checkpoint was selected at epoch 23. Hyperparameter tuning was done to evaluate validation accuracy across weighted, soft weighted, and unweighted CNN from alpha = 0.25 to alpha = 1. Validation accuracy varies by only 0.76 percentage points across all configurations.  The highest reported validation accuracy occurs at 𝛼 = 0.75, but only marginally exceeds the alternatives.
+#### CNN Results
+
+The CNN achieved 80.5% test accuracy and a macro F1 score of 80.2%. Class-specific recall was highest for CNV (100.0%) and Normal (96.4%), followed by DME (79.6%) and Drusen (46.0%).
+
+At the selected checkpoint, validation accuracy reached 96.4%, compared with 80.5% on the test set. This performance gap indicates weaker generalization to the test set, although its underlying causes have not been isolated.
+
+Training and validation performance improved over 25 epochs, with the final checkpoint selected at epoch 23. Hyperparameter tuning was done to evaluate validation accuracy across weighted, soft weighted, and unweighted CNN from alpha = 0.25 to alpha = 1. Validation accuracy varies by only 0.76 percentage points across all configurations.  The highest reported validation accuracy occurs at 𝛼 = 0.75, but only marginally exceeds the alternatives.
 
 **GNN Diagnostics** 
 
@@ -241,20 +244,53 @@ These diagnostics evaluate representation properties rather than classification 
 
 Complete quantitative results are available in the [Diagnostic Summary](data/diagnostic_summary.csv) and [Class-Specific Diagnostics](data/diagnostics_by_class.csv). Additional structural validation results are available in [graph_structure.csv](data/graph_structure.csv).
 
-** Plain GNN:** 
-For the plain GNN composed of 8x8 grid of 16x16-pixel patches, three GCN layers with a hidden dimension of 64, plain cross-entropy, the model predicts almost every image as CNV or Normal, the two largest classes and getsets 0 of 250 Drusen and 10 of 250 DME right; they are 8% and 10% of the training images
-74.3% test accuracy (743/1000), up from 47.8% for the plain GNN. DME recall increased from 4.0% to 85.2%. Drusen increased from 0% to 44.0%, but remains the lowest among the four classes, often mistaken for CNV or Normal. 47.8% test accuracy; unweighted GNN exhibits poor minority-class recall, particularly for Drusen and DME.
+#### GCN Results
 
-## Supplementary results: Describe the parameter choices you have made while running the experiments. Justify those choices.
+The plain GCN achieved 47.8% test accuracy and predominantly predicted CNV and Normal, the two majority classes in the training dataset. It correctly classified only 10 of 250 DME scans and none of the 250 Drusen scans.
+
+The modified GCN incorporated class weighting, residual connections, additional graph convolution layers, and increased hidden dimensionality. These combined modifications increased test accuracy to 74.3%, an improvement of 26.5 percentage points.
+
+| Class | Plain GCN Recall | Modified GCN Recall |
+|---|---:|---:|
+| CNV | 96.0% | 92.0% |
+| DME | 4.0% | 85.2% |
+| Drusen | 0.0% | 44.0% |
+| Normal | 91.2% | 76.0% |
+
+The modifications substantially improved minority-class recognition, although CNV and Normal recall decreased.
+
+The modified GCN achieved a macro one-versus-rest test AUROC of approximately 0.932. Drusen exhibited the weakest discrimination (AUROC = 0.894, average precision = 0.718) and the lowest class-specific recall (44.0%).
+
+## Supplementary Results
+
+#### CNN Hyperparameter Tuning
+
+We investigated class-weighting configurations using alpha values of 0, 0.25, 0.5, 0.75, and 1.0 to examine the sensitivity of validation accuracy to different weighting strengths.
+
+Validation accuracy varied by only 0.76 percentage points across the evaluated configurations. The highest reported validation accuracy occurred at alpha = 0.75, although its advantage over the alternatives was marginal.
+
+A maximum training budget of 25 epochs was selected after shorter training runs exhibited lower performance. This provided a practical balance between computational cost and model performance. The final checkpoint was selected at epoch 23.
 
 ![CNN](figures/Screenshot%202026-12-11%20000624.png)
 
-Changing the alpha values from 0 to 0.25, 0.5, 0.75, and 1.0 made me experiment with how alpha values change the weights within the CNN and impact the validation accuracy, but I found that  the validation accuracy is similar across different alpha values with the optimal validation accuracy at a weighted CNN alpha value of 0.75. Another parameter choice that I have made under this experiment is to have 25 epochs, because I found out that during  model training tool few number of epochs (at 10) results in early stopping and a lower accuracy and higher loss. However, an epoch of 25 is the optimal point where the model is not running for too long but still achieves a good accuracy and Macro F1 score. 
+#### GCN Class Weighting and Residual Learning
+
+To address training class imbalance, the modified GCN used inverse-frequency class weights defined by:
+
+$$
+w_c = \frac{N}{4n_c},
+$$
+
+where N is the total number of training images and n_c is the number of training images in class c.
+
+The resulting class weights were 0.73 for CNV, 2.39 for DME, 3.14 for Drusen, and 0.53 for Normal. This weighting scheme increases the contribution of underrepresented classes to the training loss.
+
+Residual connections were introduced alongside an increase in network depth from three to four GCN layers and hidden dimensionality from 64 to 128. These modifications were intended to improve optimization, model capacity, and the preservation of node-level features during neighborhood aggregation.
+
+Both GCN configurations used AdamW, a maximum of 25 epochs, and early stopping based on validation loss. The combined modifications improved test accuracy and minority-class recall, although their individual contributions have not been isolated through controlled ablation experiments.
 
 ![GNN](figures/Screenshot%202026-12-10%20234853.png)
 
-For the improved weighted GNN, we weight each class in the loss by N / (4 x class count), so a mistake on a rare class costs more. Drusen (8% of training images) gets weight 3.14 and DME 2.39; Normal gets 0.53 and CNV 0.73. For Residual connections, each GNN layer adds its output back to its input: 
-x + GNN(x). This lets a deeper, wider model (4 layers of 128 instead of 3 of 64) train well and keeps each patch's own features after averaging with its neighbors. Same graph and training schedule as the plain GNN (AdamW), up to 25 epochs, early stopping on validation loss). The combined modifications increased test accuracy from 47.8% to 74.3%. The weighted GNN had 74.3% test accuracy (743/1000), up 26.5 percentage points from 47.8% for the plain GNN. DME recall increased from 4.0% to 85.2%. Drusen increased from 0% to 44.0%, but remains the lowest among the four classes, often mistaken for CNV or Normal.
 
 ## Discussion
 
@@ -290,22 +326,30 @@ Additional graph representation diagnostics demonstrated that region granularity
 Ultimately, our findings emphasize that evaluating medical image classification models requires more than comparing overall accuracy. Image representation, disease-specific recognition, and the potential clinical consequences of classification errors should inform model development and selection.
 
 
-## Results Summary
-
-- The project reports a class-weighted/modified GCN test accuracy of 74.3% (743/1,000), compared with 47.8% for the plain GNN. DME recall increased from 4.0% to 85.2%; Drusen recall improved from 0% to 44.0% but remained the most challenging class.
-- The reported mean test AUC for the GNN was 0.93. Drusen had the lowest class AUC (0.894) and average precision (0.718).
-- The comparison found the CNN performed better for CNV, Drusen, and Normal, while the GNN performed better for DME.
-- Graph diagnostics found spatial edges had 54.9% lower intensity contrast than degree-preserving random edges. These diagnostics describe representation properties, not classification performance.
-
 ## Limitations and Future Work
 
-A major limitation is that average pooling in the baseline graph reduces spatial detail, because the fixed grid does not explicitly encode retinal anatomy. Another limitation that can be addressed in the future is that class imbalance remains a challenge, especially for Drusen class because it is the least prevalent across all four classes. In addition, unequal influence across image regions may complicate the integration of spatially separated retinal abnormalities (Luo et al., 2016). Also, CNNs may struggle to identify miniscule anatomical differences despite achieving high overall accuracy (Teegavarapu et al., 2025). Future directions include finer-grained graph representations, anisotropic message passing or super pixels, and alternative losses or class-balanced sampling that will possibly increase the accuracy of the GNN model as compared to the CNN model.
+| Limitation | Future Direction |
+|---|---|
+| Information compression through patch pooling may attenuate subtle retinal abnormalities. | Evaluate finer-grained graph representations that retain all original pixel intensities. |
+| Uniform graph connectivity does not explicitly encode retinal anatomy. | Investigate anisotropic patches, superpixels, retinal layer-based graphs, and anatomically informed message passing. |
+| Class imbalance remains challenging, particularly for Drusen. | Evaluate alternative loss functions and class-balanced sampling strategies. |
+| The CNN exhibited a substantial validation–test performance gap. | Investigate split characteristics, regularization, and model selection strategies. |
+| Representation, architecture, and training procedures differ simultaneously. | Conduct controlled ablation experiments to isolate their individual effects. |
+| Performance variability across independent training runs has not been quantified. | Repeat experiments across multiple random seeds and report uncertainty. |
+| The balanced benchmark test set does not necessarily reflect clinical populations. | Conduct external validation and evaluate calibration and clinically relevant error metrics. |
 
-## Relevance to DATASCI 347 
+## Relevance to DATASCI 347
 
-The project uses CNN and PCA, which is widely studied during the lecture and builds on the ideas of bias variance tradeoff, PCA dimensionality reduction, and how neural networks work, and extends on the neural network lecture to build GNN models. The project also emphasizes the use of neural networks on image classification tasks to expand upon the image classification examples illustrated in the neural network lecture.
+This project applies several machine learning concepts introduced in DATASCI 347, including:
 
+- **Exploratory data analysis:** Examination of class distributions, image statistics, and variability.
+- **Dimensionality reduction:** PCA for investigating information preservation and constructing a linear classification baseline.
+- **Supervised learning:** Logistic regression and neural networks for multiclass classification.
+- **Convolutional neural networks:** Learning localized spatial features from retinal OCT images.
+- **Model optimization and selection:** Loss functions, hyperparameter tuning, class weighting, and early stopping.
+- **Model evaluation and generalization:** Training, validation, and test performance, confusion matrices, macro F1, class-specific recall, and ROC-AUC.
 
+The project extends these concepts beyond conventional pixel-based image classification by investigating graph neural networks, neighborhood aggregation, and alternative graph representations. It also examines how model evaluation can be adapted to reflect disease-specific performance and the potential clinical consequences of classification errors.
 ## Novelty of the Project
 
 This project extends the course material on dimensionality reduction and convolutional neural networks by investigating graph-based learning for retinal OCT classification.
